@@ -7,7 +7,7 @@
 <th>Implemented with</th>
 </tr>
 <tr>
-<td><a href="../DS_CAP_APP_ID">DS_CAP_APP_ID</a></td>
+<td><a href="wiki/DS_CAP_APP_ID">DS_CAP_APP_ID</a></td>
 <td>Application identification</td>
 <td>Built-in</td>
 </tr>
