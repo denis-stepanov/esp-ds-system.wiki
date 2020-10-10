@@ -19,7 +19,7 @@ Library design is described [here](wiki/Design).
 <td><a href="wiki/DS_CAP_APP_ID">DS_CAP_APP_ID</a></td>
 <td>Application identification</td>
 <td>Built-in</td>
-<td><a href="tree/master/examples/app_id">app_id</a></td>
+<td><a href="../tree/master/examples/app_id">app_id</a></td>
 </tr>
 <tr>
 <td><a href="wiki/DS_CAP_APP_LOG">DS_CAP_APP_LOG</a></td>
