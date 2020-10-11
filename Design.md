@@ -1,1 +1,8 @@
-In construction.
+### Use of C Preprocessor
+
+The library uses pre-processor extensively (`#define`, `#ifdef`, etc). The main idea is to compile in only the code which will be actually used by the sketch, so that its size would not be increased because of unneeded features. While being very powerful, this has a couple of drawbacks:
+
+1. Functions supporting multiple capabilities quickly get cluttered with `#ifdef`'s;
+2. Compiling the library in Arduino IDE is not straightforward.
+
+Arduino IDE compiles sketches and all supporting code using a fixed set of compiler macros. It is not possible (or I do not know how) to compile a specific external library with a user-defined set of `#define`'s. The only way I am aware of is making my own plugin to the IDE (similar to board support packages) - something I am not feeling hot to do. This means that it makes little sense to distribute this code as a regular Arduino library. Instead, the code (`System.h` and `System.cpp`) has to be copied locally in the sketch folder, and wrapped into extra header `MySystem.h`, which will provide the necessary `#define`'s.
