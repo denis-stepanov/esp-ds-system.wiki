@@ -13,6 +13,8 @@ The library uses pre-processor extensively (`#define`, `#ifdef`, etc). The main 
 
 Arduino IDE compiles sketches and all supporting code using a fixed set of compiler macros. It is not possible (or I do not know how) to compile a specific external library with a user-defined set of `#define`'s. The only way I am aware of is making my own plugin to the IDE (similar to board support packages) - something I am not feeling hot to do. This means that it makes little sense to distribute this code as a regular Arduino library. Instead, the code (`System.h` and `System.cpp`) has to be copied locally in the sketch folder, and wrapped into extra header `MySystem.h`, which will provide the necessary `#define`'s.
 
+Good news with this approach is that since the library sits together with a sketch, it can be easily hacked to change its behavior, should the original behavior be found unsatisfactory.
+
 ### Optimizations
 
 The library was not specifically designed with a smallest footprint in mind. Nevertheless, several things might help keeping its size contained:
