@@ -12,3 +12,11 @@ The library uses pre-processor extensively (`#define`, `#ifdef`, etc). The main 
 2. Compiling the library in Arduino IDE is not straightforward.
 
 Arduino IDE compiles sketches and all supporting code using a fixed set of compiler macros. It is not possible (or I do not know how) to compile a specific external library with a user-defined set of `#define`'s. The only way I am aware of is making my own plugin to the IDE (similar to board support packages) - something I am not feeling hot to do. This means that it makes little sense to distribute this code as a regular Arduino library. Instead, the code (`System.h` and `System.cpp`) has to be copied locally in the sketch folder, and wrapped into extra header `MySystem.h`, which will provide the necessary `#define`'s.
+
+### Optimizations
+
+The library was not specifically designed with a smallest footprint in mind. Nevertheless, several things might help keeping its size contained:
+
+1. Use of C pre-processor (see above) allows to compile in only the code that is needed;
+2. All strings in the library are declared as `PROGMEM` strings (i.e., put in flash memory instead of RAM);
+3. Web server implementation includes a web page construction cache with preallocated size (2 kiB). This means if your page is below this size, its construction via `+=` will not result in endless memory reallocations. The downside, though, is that this cache is lost for other tasks in the system.
