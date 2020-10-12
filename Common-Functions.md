@@ -2,7 +2,7 @@ There are several library functions which are always defined, irrespective of ca
 
 ### void System::begin()
 
-This function should be called in the `setup()` function of a sketch. The exact location is not very important, but if you rely on capabilities like [syslog](wiki/DS_CAP_SYS_LOG), you'd better call it as the first line of `setup()`.
+This function should be called in the `setup()` function of a sketch. The exact location is not very important, but if you rely on capabilities like [syslog](DS_CAP_SYS_LOG), you'd better call it as the first line of `setup()`.
 
 Few capabilities might not require use of this function. Check the description of the capability in question. It is a good practice though to always call it, as the underlying capability implementation may change without notice.
 
@@ -20,7 +20,7 @@ This function returns a space-separated list of compiled-in capabilities. Exampl
 
 This could be used to check at runtime if a particular capability is enabled. The usefulness of this is limited, since the user has full control over which capabilities are to be included, so generally there is no need to additionally check for it.
 
-If a capability allows disabling at run-time (such as [application log](wiki/DS_CAP_APP_LOG) which can be turned off at will), this function would still return that capability.
+If a capability allows disabling at run-time (such as [application log](DS_CAP_APP_LOG) which can be turned off at will), this function would still return that capability.
 
 ### uint32_t System::getVersion()
 
