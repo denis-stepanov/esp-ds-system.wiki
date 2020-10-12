@@ -6,6 +6,9 @@ This "glue" code can be done in many ways; the version of mine, of course, refle
 ### Design
 Library design is described [here](wiki/Design).
 
+### Common Functions
+Functions common to all capabilities are described [here](wiki/Common%20Functions).
+
 ### System Capabilities
 
 <table>
