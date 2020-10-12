@@ -12,6 +12,8 @@ unless you activate the namespace explicitly:
     ...
     System::begin();
 
+The rest of the documentation often assumes the namespace `ds` to be active.
+
 ### Static / Public Interface
 
 Whereas all functions and methods are collected in a single class `ds::System`, most of the members and methods are deliberately declared `static` and `public`. This is not a typical C++ design; it makes the code somewhat closer to traditional C. Use of `static` qualifier avoids need to declare an instance of `ds::System` at runtime and allows passing function pointers around without the need of tricks like `std::bind`. `public` interface to members allows for direct manipulation with member objects such as JLed's LED or AceButton's button. The library does not aim to replace or hide the underlying object's interface, so the objects are fully exposed.
