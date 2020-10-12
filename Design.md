@@ -1,5 +1,17 @@
 This page explains several design decisions behind the current implementation.
 
+### Namespace
+
+All functions are placed into a namespace `ds`. This means, the functions need to be prefixed with the namespace:
+
+    ds::System::begin();
+
+unless you activate the namespace explicitly:
+
+    using namespace ds;
+    ...
+    System::begin();
+
 ### Static / Public Interface
 
 Whereas all functions and methods are collected in a single class `ds::System`, most of the members and methods are deliberately declared `static` and `public`. This is not a typical C++ design; it makes the code somewhat closer to traditional C. Use of `static` qualifier avoids need to declare an instance of `ds::System` at runtime and allows passing function pointers around without the need of tricks like `std::bind`. `public` interface to members allows for direct manipulation with member objects such as JLed's LED or AceButton's button. The library does not aim to replace or hide the underlying object's interface, so the objects are fully exposed.
@@ -19,11 +31,11 @@ Good news with this approach is that since the library sits together with a sket
 
 User-settable members of system class are initialized with defaults using "weak" assignment. For instance, hostname is defined as:
 
-`const char *System::hostname PROGMEM __attribute__ ((weak)) = "espDS";`
+    const char *System::hostname PROGMEM __attribute__ ((weak)) = "espDS";
 
 This means, in a user code it is possible to override the default as follows:
 
-`const char *System::hostname PROGMEM = "myNodeMCU";          // My hostname`
+    const char *System::hostname PROGMEM = "myNodeMCU";          // My hostname
 
 Unlike weak function assignment, assignment of global variables in libraries is considered unsafe and may cause undefined behavior. In practice, this seems to work pretty well, except for references `&`. This is the reason syslog is provided as a pointer: `System::log->printf()` ... -- its static initialization via reference did not work properly.
 
