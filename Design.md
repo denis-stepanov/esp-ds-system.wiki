@@ -15,6 +15,18 @@ Arduino IDE compiles sketches and all supporting code using a fixed set of compi
 
 Good news with this approach is that since the library sits together with a sketch, it can be easily hacked to change its behavior, should the original behavior be found unsatisfactory.
 
+### Weak Initializations
+
+User-settable members of system class are initialized with defaults using "weak" assignment. For instance, hostname is defined as:
+
+`const char *System::hostname PROGMEM __attribute__ ((weak)) = "espDS";`
+
+This means, in a user code it is possible to override the default as follows:
+
+`const char *System::hostname PROGMEM = "myNodeMCU";          // My hostname`
+
+Unlike weak function assignment, assignment of global variables in libraries is considered unsafe and may cause undefined behavior. In practice, this seems to work pretty well, except for references `&`. This is the reason syslog is provided as a pointer: `System::log->printf()` ... -- its static initialization via reference did not work properly.
+
 ### Optimizations
 
 The library was not specifically designed with a smallest footprint in mind. Nevertheless, several things might help keeping its size contained:
