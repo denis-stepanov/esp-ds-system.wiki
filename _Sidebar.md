@@ -1,4 +1,5 @@
 ### [[Home|Home]]
+* [[Motivation|Motivation]]
 * [[Design|Design]]
 * [[Common Functions|Common-Functions]]
 ### Capabilities
