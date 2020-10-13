@@ -2,7 +2,7 @@
 * [[Motivation|Motivation]]
 * [[Design|Design]]
 * [[Common Functions|Common-Functions]]
-### Capabilities
+### [[Capabilities|Capabilities]]
 * [[DS_CAP_APP_ID|DS_CAP_APP_ID]]
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]]
 * [[DS_CAP_BUTTON|DS_CAP_BUTTON]]
