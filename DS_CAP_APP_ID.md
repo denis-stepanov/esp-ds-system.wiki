@@ -1,4 +1,4 @@
-## DS_CAP_APP_ID — support for application identification
+## DS_CAP_APP_ID — Application Identification
 
 ### Description
 This capability adds support for application identification. The following fields are implemented:
