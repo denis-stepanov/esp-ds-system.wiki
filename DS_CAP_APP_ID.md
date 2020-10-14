@@ -56,6 +56,12 @@ None.
     const char *System::app_version = "3.14.159";
     const char *System::app_url     = "http://www.pi314.net/";
 
+    void setup() {
+    }
+
+    void loop() {
+    }
+
 ### Mandatory Calls
 <table>
 <tr>
