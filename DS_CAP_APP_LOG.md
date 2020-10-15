@@ -36,11 +36,9 @@ Log rotation is done as a part of `System::update()` method. Internal counter is
 
 One important feature of this capability is a built-in log browser (requires [[web server|DS_CAP_WEBSERVER]] to be turned on). The browser shows the latest entries by default and allows navigation to earlier records. Logs are displayed by small pages of a size which more or less conveniently fits smartphone screen (roughly 1 kiB). Rotated part of the log is transparently supported.
 
-### Implemented With
-Built-in.
-
 Requires:
-* [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — file system support
+* [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — file system capability
+* [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — file system implementation
 
 ### Cooperates With
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, one can use `copy_to_syslog` parameter to echo the log line into syslog;
@@ -52,6 +50,20 @@ Requires:
 None.
 
 ### Usage
+    #include "MySystem.h"
+
+    using namespace ds;
+
+    void setup() {
+        System::begin();
+
+        String msg = "Hello, world!";
+        System::appLogWriteLn(msg);
+    }
+
+    void loop() {
+        System::update();
+    }
 
 ### Mandatory Calls
 <table>
