@@ -31,8 +31,8 @@ This capability adds support for application identification. The following field
 </tr>
 </table>
 
-### Implemented With
-Built-in.
+### Requires
+None.
 
 ### Cooperates With
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] && [[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]] — if both application log and time are enabled, application identification will be logged on startup. Example:
