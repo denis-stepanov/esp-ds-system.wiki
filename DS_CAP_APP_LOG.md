@@ -28,7 +28,13 @@ To avoid overhead on file opening and closing, the currently written log is held
 
 Currently open file handle is available as `File System::app_log`; however, care should be taken if manipulating it directly, as it may confuse the rest of the logger logic.
 
-One important feature of this capability is a built-in log browser (requires [[web server|DS_CAP_WEBSERVER]] to be turned on). The browser shows the latest entries by default and allows navigation to earlier records. Rotated part of the log is transparently supported.
+There is only one method available to write to the log, which takes a `String` object:
+
+    bool System::appLogWriteLn(const String& line, bool copy_to_syslog = false);
+
+This method will prefix the log entry with [[time|DS_CAP_SYS_TIME]] (if enabled), add a newline and write it to the file. Set `copy_to_syslog` to `true` to send the same line to syslog. Direct writes to the log, like `System::app_log.println(...)`, are possible, but discouraged, since log rotation logic will not work correctly (this may change in future). You would also need to take care of timestamping yourself.
+
+One important feature of this capability is a built-in log browser (requires [[web server|DS_CAP_WEBSERVER]] to be turned on). The browser shows the latest entries by default and allows navigation to earlier records. Logs are displayed by small pages of a size which more or less conveniently fits smartphone screen. Rotated part of the log is transparently supported.
 
 ### Implemented With
 Built-in.
@@ -57,11 +63,11 @@ None.
 <table>
 
 ### Examples
-* [fs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/fs)
 * [app_log_web](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/app_log_web)
 
 ### Bugs
-* Maximum log file size is not strictly enforced, and may overshoot by a few bytes.
+* Maximum log file size is not strictly enforced, and may overshoot by a few bytes;
+* Direct operations with the log file object may confuse the logger.
 
 ### See Also
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]
