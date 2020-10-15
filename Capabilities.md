@@ -4,13 +4,13 @@
 <tr>
 <th>Capability</th>
 <th>Description</th>
-<th>Implemented With</th>
+<th>Requires</th>
 <th>Examples</th>
 </tr>
 <tr>
 <td>[[DS_CAP_APP_ID|DS_CAP_APP_ID]]</td>
 <td>Application Identification</td>
-<td>Built-in</td>
+<td>—</td>
 <td><a href="../tree/master/examples/app_id">app_id</a></td>
 </tr>
 <tr>
