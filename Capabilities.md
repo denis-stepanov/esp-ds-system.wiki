@@ -41,7 +41,7 @@
 <a href="../tree/master/examples/app_log_web">app_log_web</a></td>
 </tr>
 <tr>
-<td>[[DS_CAP_SYS_LED||DS_CAP_SYS_LED]]</td>
+<td>[[DS_CAP_SYS_LED|DS_CAP_SYS_LED]]</td>
 <td>On-board LED</td>
 <td><a href="https://github.com/jandelgado/jled">JLed</a></td>
 <td><a href="../tree/master/examples/led">led</a><br/>
