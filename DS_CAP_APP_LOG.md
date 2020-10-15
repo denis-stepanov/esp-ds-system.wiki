@@ -22,11 +22,9 @@ The file system used is LittleFS. It is possible to change to SPIFFS with manual
 
 The log is implemented as a pair of files named `/applog.txt` and `/applog2.txt`. `/applog.txt` is the log currently being written; `/applog2.txt` is an older rotated copy. The log file is allowed to grow up to `System::app_log_size_max / 2` bytes; after that it gets rotated. Setting `System::app_log_size_max` to `0` at run-time stops the logging.
 
-It is usually not a good practice to fill up the file system, so some space on disk (50 kiB) is reserved. This also permits storing some small files along with the log, such as a configuration file, or a `favicon` for the web server. The reserved space value is harcoded in the library, and may be changed manually before compilation.
+It is usually not a good practice to fill up the file system, so some space on disk (50 kiB) is reserved. This also permits storing some small files along with the log, such as a configuration file, or a `favicon` for the web server. The reserved space value is harcoded in the library, and may be changed manually before compilation. The library checks the actually available file system size on startup, so if the file system minus reserved space happens to be less than the configured maximum log size, the latter is adjusted accordingly.
 
-To avoid overhead on file opening and closing, the currently written log is held constantly open; `flush()` is executed every time a new line is written in the log. Some guidelines discourage this practice, however, no specific problem was observed with either SPIFFS or LittleFS.
-
-Currently open file handle is available as `File System::app_log`; however, care should be taken if manipulating it directly, as it may confuse the rest of the logger logic.
+To avoid overhead on file opening and closing, the currently written log is held constantly open; `flush()` is executed every time a new line is written in the log. Some guidelines discourage this practice, however, no specific problem was observed with either SPIFFS or LittleFS. Currently open file handle is available as `File System::app_log`; however, care should be taken if manipulating it directly, as it may confuse the rest of the logger logic.
 
 There is only one method available to write to the log, which takes a `String` object:
 
@@ -34,7 +32,9 @@ There is only one method available to write to the log, which takes a `String` o
 
 This method will prefix the log entry with [[time|DS_CAP_SYS_TIME]] (if enabled), add a newline and write it to the file. Set `copy_to_syslog` to `true` to send the same line to syslog. Direct writes to the log, like `System::app_log.println(...)`, are possible, but discouraged, since log rotation logic will not work correctly (this may change in future). You would also need to take care of timestamping yourself.
 
-One important feature of this capability is a built-in log browser (requires [[web server|DS_CAP_WEBSERVER]] to be turned on). The browser shows the latest entries by default and allows navigation to earlier records. Logs are displayed by small pages of a size which more or less conveniently fits smartphone screen. Rotated part of the log is transparently supported.
+Log rotation is done as a part of `System::update()` method. Internal counter is used, so the check is very light; no interaction with file system happens unless there is a need to rotate the file. If log rotation fails for some reason, the logging gets disabled.
+
+One important feature of this capability is a built-in log browser (requires [[web server|DS_CAP_WEBSERVER]] to be turned on). The browser shows the latest entries by default and allows navigation to earlier records. Logs are displayed by small pages of a size which more or less conveniently fits smartphone screen (roughly 1 kiB). Rotated part of the log is transparently supported.
 
 ### Implemented With
 Built-in.
@@ -43,7 +43,10 @@ Requires:
 * [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — file system support
 
 ### Cooperates With
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, additional `/log` page will be served, providing web browsing of the log.
+* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, one can use `copy_to_syslog` parameter to echo the log line into syslog;
+* [[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]] — if time is enabled, log entries will be timestamped. Also, application startup timestamp will be logged on a first time synchronization event (in the case of NTP, this usually happens 1-2 seconds after system boot);
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, additional `/log` page will be served, providing web browsing of the log. Also, "System Information" page will display current and max log size numbers;
+* [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, network reconfiguration by user will be logged;
 
 ### Conflicts With
 None.
