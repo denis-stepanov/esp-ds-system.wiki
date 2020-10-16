@@ -1,1 +1,55 @@
-Under construction.
+## DS_CAP_SYS_LED — On-board LED
+
+### Description
+This capability adds support for an on-board LED. LED pin is determined by `LED_BUILTIN` macro, which is normally set up automatically with the board selection in Arduino. If you are using a `Generic ESP8266 Module`, be sure to select the right pin via `Tools` -> `Builtin Led` Arduino menu (it is `1` for ESP-01 and `2` for ESP-01S).
+
+The actual LED functionality is implemented with JLed library. DS-System library exposes `System::led` object which gives full access to JLed methods.
+
+### Requires
+* [JLed](https://github.com/jandelgado/jled) — LED support library
+
+### Cooperates With
+* [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled in presence of LED capability, its `System::connectNetwork()` will change signature to take an optional LED object. If passed, it will be used to signal Wi-Fi connection progress.
+
+### Conflicts With
+* [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]] — in some boards, like ESP-01, the on-board LED is controlled by a serial TX pin. This means that, if both LED and syslog capabilities are enabled, a conflict over pin control may happen. The library will issue a compilation warning in such a case:
+        #warning "In ESP8266, capabilities DS_CAP_SYS_LED and DS_CAP_SYS_LOG_HW may conflict on a pin. Define DS_LED_VS_SERIAL_CHECKED_OK to suppress this warning"
+It is still possible to avoid conflict in this case by reallocating serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). However, the library has no means to detect that logic from your sketch. If you have done such a manipulation, and are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
+
+### Usage
+    #include "MySystem.h"
+
+    using namespace ds;
+
+    void setup() {
+        System::begin();
+        System::led.Blink(1000, 2000).Forever();
+    }
+
+    void loop() {
+        System::update();
+    }
+
+### Mandatory Calls
+<table>
+<tr>
+<td><code>System::begin()</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>System::update()</code></td>
+<td>Required</td>
+</tr>
+<table>
+
+Certain LED states, such as fully "on" or fully "off", do not warrant use of `System::update()`. Some other, such as glowing effect, require `System::update()` to be called with little-to-no delay. See JLed documentation for details.
+
+### Examples
+* [led](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/led)
+* [network](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/network)
+
+### Bugs
+None.
+
+### See Also
+None.
