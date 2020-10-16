@@ -16,7 +16,7 @@
 <tr>
 <td>[[DS_CAP_APP_LOG|DS_CAP_APP_LOG]]</td>
 <td>Application Log and Log Browser</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td>—</td>
 <td><a href="../tree/master/examples/app_log_web">app_log_web</a></td>
 </tr>
 <tr>
