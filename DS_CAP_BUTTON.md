@@ -1,4 +1,4 @@
-## DS_CAP_Button — On-board Button
+## DS_CAP_BUTTON — On-board Button
 
 ### Description
 This capability adds support for an on-board button. It is a thin interface to [AceButton](https://github.com/bxparks/AceButton) for specific case of boards which come with a button on board, such as NodeMCU or WittyCloud. In principle, you could use it with an external button too, if you hook it up to ESP8266 GPIO0 in "active low" mode. The library initializes the button pin as `INPUT_PULLUP`. Pin number is determined by a macro `BUTTON_BUILTIN` (`0` by default); if your pin is different, set this macro in `MySystem.h`.
