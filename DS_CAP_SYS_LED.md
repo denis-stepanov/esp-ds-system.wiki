@@ -12,9 +12,11 @@ The actual LED functionality is implemented with JLed library. DS-System library
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled in presence of LED capability, its `System::connectNetwork()` will change signature to take an optional LED object. If passed, it will be used to signal Wi-Fi connection progress.
 
 ### Conflicts With
-* [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]] — in some boards, like ESP-01, the on-board LED is controlled by a serial TX pin. This means that, if both LED and syslog capabilities are enabled, a conflict over pin control may happen. The library will issue a compilation warning in such a case:
+* [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]] — in some boards, like ESP-01, the on-board LED is controlled by a serial TX pin. This means that, if both LED and syslog capabilities are enabled, a conflict over pin control may happen. Both features will likely misbehave in this case. To decrease such possibility, library will issue a compilation warning:
+
         #warning "In ESP8266, capabilities DS_CAP_SYS_LED and DS_CAP_SYS_LOG_HW may conflict on a pin. Define DS_LED_VS_SERIAL_CHECKED_OK to suppress this warning"
-It is still possible to avoid conflict in this case by reallocating serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). However, the library has no means to detect that logic from your sketch. If you have done such a manipulation, and are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
+
+In many cases, serial TX and on-board LED will use different pins. It is also possible to reallocate serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). The library has no means to detect if there would be actually a conflict in your case or not. If you are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
 
 ### Usage
     #include "MySystem.h"
