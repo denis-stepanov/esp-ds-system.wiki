@@ -18,8 +18,6 @@ The following user-settable parameters are supported:
 </tr>
 </table>
 
-The file system used is LittleFS. It is possible to change to SPIFFS with manual one-line change in the library. LittleFS was observed to make controller more responsive in general, and is a recommended choice.
-
 The log is implemented as a pair of files named `/applog.txt` and `/applog2.txt`. `/applog.txt` is the log currently being written; `/applog2.txt` is an older rotated copy. The log file is allowed to grow up to `System::app_log_size_max / 2` bytes; after that it gets rotated. Setting `System::app_log_size_max` to `0` at run-time stops the logging.
 
 It is usually not a good practice to fill up the file system, so some space on disk (50 kiB) is reserved. This also permits storing some small files along with the log, such as a configuration file, or a `favicon` for the web server. The reserved space value is harcoded in the library, and may be changed manually before compilation. The library checks the actually available file system size on startup, so if the file system minus reserved space happens to be less than the configured maximum log size, the latter is adjusted accordingly.
