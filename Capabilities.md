@@ -37,8 +37,7 @@
 <td>[[DS_CAP_SYS_FS|DS_CAP_SYS_FS]]</td>
 <td>File System</td>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
-<td><a href="../tree/master/examples/fs">fs</a><br/>
-<a href="../tree/master/examples/app_log_web">app_log_web</a></td>
+<td><a href="../tree/master/examples/fs">fs</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_LED|DS_CAP_SYS_LED]]</td>
