@@ -36,7 +36,6 @@ One important feature of this capability is a built-in log browser (requires [[w
 
 ### Requires
 * [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — file system capability
-* [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — file system implementation
 
 ### Cooperates With
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, one can use `copy_to_syslog` parameter to echo the log line into syslog;
