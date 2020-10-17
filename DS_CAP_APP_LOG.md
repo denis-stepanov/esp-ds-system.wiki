@@ -1,7 +1,7 @@
 ## DS_CAP_APP_ID — Application Log and Log Browser
 
 ### Description
-This capability adds support for an application log stored on a file system. Application log, as opposed to syslog, is designed to report events of importance for end user (like the fact that a door has been opened), not internals like the fact that controller time was synchronized, or some debug output.
+This capability adds support for an application log stored on a file system. Application log, as opposed to [[syslog|DS_CAP_SYS_LOG]], is designed to report events of importance for end user (like the fact that a door has been opened), not internals like the fact that controller time was synchronized, or some debug output.
 
 The following user-settable parameters are supported:
 
