@@ -31,7 +31,7 @@ Good news with this approach is that since the library sits together with a sket
 
 ### Weak Initializations
 
-User-settable members of system class are initialized with defaults using "weak" assignment. For instance, hostname is defined as:
+User-settable members of system class are initialized with defaults using "weak" assignment. For instance, a hostname is defined as:
 
     const char *System::hostname PROGMEM __attribute__ ((weak)) = "espDS";
 
@@ -39,7 +39,7 @@ This means, in a user code it is possible to override the default as follows:
 
     const char *System::hostname PROGMEM = "myNodeMCU";          // My hostname
 
-Unlike weak function assignment, assignment of global variables in libraries is considered unsafe and may cause undefined behavior. In practice, this seems to work pretty well, except for references `&`. This is the reason syslog is provided as a pointer: `System::log->printf()` ... -- its static initialization via reference did not work properly.
+Unlike weak function assignment, assignment of global variables in libraries is considered unsafe and may cause undefined behavior. In practice, this seems to work pretty well, except for references `&`. This is the reason [[syslog|DS_CAP_SYS_LOG]] is provided as a pointer: `System::log->printf()` ... -- its static initialization via reference did not work properly.
 
 ### Optimizations
 
@@ -47,4 +47,4 @@ The library was not specifically designed with a smallest footprint in mind. Nev
 
 1. Use of C pre-processor (see above) allows to compile in only the code that is needed;
 2. All strings in the library are declared as `PROGMEM` strings (i.e., put in flash memory instead of RAM);
-3. Web server implementation includes a web page construction cache with preallocated size (2 kiB). This means if your page is below this size, its construction via `+=` will not result in endless memory reallocations. The downside, though, is that this cache is lost for other tasks in the system.
+3. [[Web server|DS_CAP_WEBSERVER]] implementation includes a web page construction cache with preallocated size (2 kiB). This means if your page is below this size, its construction via `+=` will not result in numerous memory reallocations. The downside, though, is that this cache is lost for other tasks in the system.
