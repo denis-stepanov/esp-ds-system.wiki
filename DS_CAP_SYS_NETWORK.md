@@ -1,9 +1,7 @@
 ## DS_CAP_SYS_NETWORK — Networking (Wi-Fi)
 
 ### Description
-This capability adds support for wireless networking.
-
-The following fields are implemented:
+This capability adds support for wireless networking. The following fields are implemented:
 
 <table>
 <tr>
@@ -33,20 +31,35 @@ The following fields are implemented:
 </tr>
 </table>
 
+Configuring `hostname` is not mandatory for networking to work, but you might want to alter it if you care how other devices in the network see your ESP8266, or if you plan to use [[mDNS|DS_CAP_MDNS]].
+
+If [[Wi-Fi manager|DS_CAP_WIFIMANAGER]] is enabled, the fields `wifi_ssid` and `wifi_pass` fields become unavailable. The field `time_server` is only available when [[time|DS_CAP_SYS_TIME]] is enabled.
+
+
 The capability implements the following methods:
 
-      void connectNetwork(                     // Connect to a known network
+      void System::connectNetwork(             // Connect to a known network
         JLed *led = nullptr                    // LED, if defined, can be used to signal connection progress
       );
-      bool networkIsConnected();               // Return true if network connected
-      String getNetworkName();                 // Return network name
-      String getNetworkDetails();              // Return network details
-      String getLocalIPAddress();              // Return assigned IP address
-      String getTimeServer();                  // Return NTP server name (possibly, overridden via DHCP)
+      bool System::networkIsConnected();       // Return true if network connected
+      String System::getNetworkName();         // Return network name
+      String System::getNetworkDetails();      // Return network details
+      String System::getLocalIPAddress();      // Return assigned IP address
+      String System::getTimeServer();          // Return NTP server name (possibly, overridden via DHCP)
 
-if Wi-Fi manager is enabled, `wifi_ssid` and `wifi_pass` fields become unavailable.
+`connectNetwork()` will connect to a pre-configured network. This function is automatically called from `System::begin()`; you do not have to use it under normal circumstances. [[System LED|DS_CAP_SYS_LED]], if enabled, will glow on startup while the network is being connected. Network connection timeout is 20 s. If connection was unsuccesful, LED will blink three times. Upon successful connection, LED is turned off and can be used for other tasks.
 
-[[System LED|DS_CAP_SYS_LED]], if enabled, will glow on startup while the network is being connected. Network connection timeout is 20 s. If connection was unsuccesful, LED will blink three times. Upon successful connection, LED is turned off and can be used for other tasks.
+`networkIsConnected()` can be used to test if network is connected in a given moment of time.
+
+`getNetworkName()` will return the name of the network. In absence of Wi-Fi manager, this name should normally match what's configured in the `System::wifi_ssid` field. When Wi-Fi manager is used, the network name will be fetched from credentials stored on flash.
+
+`getNetworkDetails()` will give some additional information about network. In the case of Wi-Fi, this means Wi-Fi channel and AP signal strength:
+
+    Wi-Fi channel: 1, RSSI: -61 dBm
+
+`getLocalIPAddress()` will return IP-address assigned by the network.
+
+`getTimeServer()`, only available when [[time|DS_CAP_SYS_TIME]] is enabled, will return the name of the time server used. Normally, it coincides with what's configured in `time_server` field, but, theoretically, it can be altered via DHCP (I never observed this in practice).
 
 ### Requires
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — networking implementation
