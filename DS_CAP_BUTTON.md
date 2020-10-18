@@ -5,9 +5,9 @@ This capability adds support for an on-board button. It is a thin interface to [
 
 The library provides the following methods:
 
-      ace_button::AceButton button;   // Builtin button on pin BUTTON_BUILTIN (0 by default)
-      void (*onButtonInit)();         // User code to initialize button
-      void (*onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state); // Hook to be called when button is operated
+      ace_button::AceButton System::button;   // Builtin button on pin BUTTON_BUILTIN (0 by default)
+      void (*System::onButtonInit)();         // User code to initialize button
+      void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state); // Hook to be called when button is operated
 
 `button` object provides direct access to AceButton API, should you need it. AceButton, by default, initializes button to respond on short key presses. If you need to override this, or to add some other modes, put your code in a function (say, `void myButtonInit()`) and assign it in your sketch to `onButtonInit` as follows:
 
