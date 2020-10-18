@@ -12,7 +12,7 @@ The following user-settable parameters are supported:
 <th>Default Value</th>
 </tr>
 <tr>
-<td><code>System::app_log_size_max</code></td>
+<td><code>size_t System::app_log_size_max</code></td>
 <td>Maximum size of the log (B)</td>
 <td>1048576</td>
 </tr>
