@@ -16,7 +16,7 @@ The library provides the following methods:
 What the button will do is determined by the `onButtonPress` function. The function signature follows AceButton signature for this hook; check AceButton documentation for more details.
 
 ### Requires
-* [AceButton](https://github.com/bxparks/AceButton)
+* [AceButton](https://github.com/bxparks/AceButton) — button support implementation
 
 ### Cooperates With
 * [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, button long press for 5 seconds will trigger Wi-Fi manager.
