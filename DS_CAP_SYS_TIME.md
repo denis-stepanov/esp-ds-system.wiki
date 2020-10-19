@@ -21,7 +21,7 @@ The callback `onTimeSync()` will be called on a time synchronization event. Use 
     }
     void (*System::onTimeSync)() = myTimeSyncHook;
 
-Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details). Time zone management is left to synchronization method. When using both time and network, you need to setup time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
+Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details). Time zone management is left to the synchronization method. When using both time and network, you need to define time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
 
     #define DS_TIMEZONE TZ_Europe_Paris
 
@@ -31,7 +31,7 @@ Refer to the list of available zones in the file `TZ.h` in the ESP8266 Arduino C
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — time operation and formatting functions
 
 ### Cooperates With
-* [[DS_CAP_APP_LOG|DS_CAP_ADD_LOG]] — if application log is enabled, log entries will be timestamped. Also, application startup timestamp will be logged on a first time synchronization event (in the case of NTP, this usually happens 1-2 seconds after system boot);
+* [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, log entries will be timestamped. Also, application startup timestamp will be logged on a first time synchronization event (in the case of NTP, this usually happens 1-2 seconds after system boot);
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, time synchronization event will be sent to it;
 * [[DS_CAP_SYS_UPTIME|DS_CAP_SYS_UPTIME]] — if uptime support is enabled, an additional function `getBootTimeStr()` will become available, returning boot time string. Boot time will be equally reported on web server `System Information` page, if enabled;
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled, time will sync automatically from NTP. Also, additional functions will be made available to set or query the NTP server name;
