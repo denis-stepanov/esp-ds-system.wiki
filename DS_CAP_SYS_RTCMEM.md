@@ -3,8 +3,11 @@
 ### Description
 This capability adds support for reading and writing RTC memory (a small memory region of 512 bytes surviving deep sleep). The following methods are available:
 
-    bool getRTCMem(uint32_t* result, const uint8_t idx = 0, const uint8_t num = 1); // Read 'num' 4 bytes slots from RTC memory offset 'idx' into 'result'
-    bool setRTCMem(const uint32_t* source, const uint8_t idx = 0, const uint8_t num = 1); // Store 'num' 4 bytes slots into RTC memory offset 'idx' from 'source'
+    // Read 'num' 4 bytes slots from RTC memory offset 'idx' into 'result'
+    bool System::getRTCMem(uint32_t* result, const uint8_t idx = 0, const uint8_t num = 1);
+
+    // Store 'num' 4 bytes slots into RTC memory offset 'idx' from 'source'
+    bool System::setRTCMem(const uint32_t* source, const uint8_t idx = 0, const uint8_t num = 1);
 
 The API is inspired by [NodeMCU Lua 'rtcmem' module](https://nodemcu.readthedocs.io/en/release/modules/rtcmem/). The memory is divided in "slots" of four bytes each, addressable with the index `idx`, starting from 0. The number of slots to read or write is given by the `num` argument. Operations return `true` on success. The functions are just thin interface to built-in `ESP.rtcUserMemoryRead()` / `ESP.rtcUserMemoryWrite()` functions.
 
