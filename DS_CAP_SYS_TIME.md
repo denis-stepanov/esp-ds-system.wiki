@@ -1,1 +1,102 @@
-Under construction.
+## DS_CAP_SYS_TIME — System Time
+
+### Description
+This capability adds support for system time. The following methods are available:
+
+    time_t System::getTimeSyncTime();                // Return last time sync time
+    time_sync_t System::getTimeSyncStatus();         // Return time sync status
+    time_t System::getTime();                        // Return current time
+    String System::getTimeStr();                     // Return current time string
+    String System::getTimeStr(const time_t t);       // Return time string for a given time
+    void (*System::onTimeSync)();                    // Hook to be called when time gets synchronized
+
+`getTime()` will return a current time in Unix `time_t` format (seconds since epoch `1970-01-01T00:00:00Z`). `getTimeStr()` will return the time string, in a format of `YYYY/MM/DD hh:mm:ss`. If time is not synchronized, a string `----/--/-- --:--:--` will be returned. You can pass a time parameter `t` to get a time string for a time different from the current.
+
+`getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). "Degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each).
+
+The callback `onTimeSync()` will be called on a time synchronization event. Use it if you need to react on this somehow:
+
+    void myTimeSyncHook() {
+      ...
+    }
+    void (*System::onTimeSync)() = myTimeSyncHook;
+
+Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details). Time zone management is left to synchronization method. When using both time and network, you need to setup time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
+
+    #define DS_TIMEZONE TZ_Europe_Paris
+
+Refer to the list of available zones in the file `TZ.h` in the ESP8266 Arduino Core. If no time zone is set, the library will issue a compilation warning and default to UTC.
+
+### Requires
+* [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — time operation and formatting functions
+
+### Cooperates With
+* [[DS_CAP_APP_LOG|DS_CAP_ADD_LOG]] — if application log is enabled, log entries will be timestamped. Also, application startup timestamp will be logged on a first time synchronization event (in the case of NTP, this usually happens 1-2 seconds after system boot);
+* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, time synchronization event will be sent to it;
+* [[DS_CAP_SYS_UPTIME|DS_CAP_SYS_UPTIME]] — if uptime support is enabled, an additional function `getBootTimeStr()` will become available, returning boot time string. Boot time will be equally reported on web server `System Information` page, if enabled;
+* [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled, time will sync automatically from NTP. Also, additional functions will be made available to set or query the NTP server name;
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its `System Information` page will include information about current time, status of time synchronization, as well as information on a time server used.
+
+### Conflicts With
+None.
+
+### Usage
+
+    #include "MySystem.h"
+
+    using namespace ds;
+
+    void printTime() {
+      System::log->printf("Current time (seconds since epoch): %lu\n", System::getTime());
+      System::log->print("Current time (string): ");
+      System::log->println(System::getTimeStr());
+      System::log->print("Time sync status: ");
+      switch (System::getTimeSyncStatus()) {
+        case TIME_SYNC_NONE:     System::log->println("not synchronized"); break;
+        case TIME_SYNC_OK:       System::log->println("synchronized"); break;
+        case TIME_SYNC_DEGRADED: System::log->println("degraded"); break;
+        default:                 System::log->println("unknown");
+      }
+    }
+
+    void setup() {
+      System::begin();
+
+      // On boot, time is set to the beginning of epoch
+      printTime();
+
+      // Set system time from an external source (e.g., RTC clock), causing it to become synchronized
+      const time_t new_time = 1000000000;                 // Some date around 2001
+      System::log->print("Time will be set to: ");
+      System::log->println(System::getTimeStr(new_time)); // Illustrates getTimeStr() with a parameter
+      struct timeval tv_new_time = {new_time, 0};
+      settimeofday(&tv_new_time, NULL);
+      delay(100);                                         // Allow new time to propagate
+      printTime();
+    }
+
+    void loop() {
+    }
+
+### Mandatory Calls
+<table>
+<tr>
+<td><code>System::begin()</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>System::update()</code></td>
+<td>Not required</td>
+</tr>
+<table>
+
+### Examples
+* [time](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/time)
+* [time_ntp](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/time_ntp)
+* [uptime_boottime](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/uptime_boottime)
+
+### Bugs
+None.
+
+### See Also
+None.
