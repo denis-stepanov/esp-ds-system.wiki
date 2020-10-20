@@ -1,4 +1,5 @@
 ### System Capabilities
+Indicated dependency option is the last one tested. Other versions may or may not work, depending on the library.
 
 <table>
 <tr>
@@ -22,7 +23,7 @@
 <tr>
 <td>[[DS_CAP_BUTTON|DS_CAP_BUTTON]]</td>
 <td>On-board Button</td>
-<td><a href="https://github.com/bxparks/AceButton">AceButton</a></td>
+<td><a href="https://github.com/bxparks/AceButton">AceButton</a> 1.5.0</td>
 <td><a href="../tree/master/examples/button">button</a><br/>
 <a href="../tree/master/examples/wifimanager_button">wifimanager_button</a>
 </td>
@@ -30,57 +31,57 @@
 <tr>
 <td>[[DS_CAP_MDNS|DS_CAP_MDNS]]</td>
 <td>Multicast DNS</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/mdns">mdns</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_FS|DS_CAP_SYS_FS]]</td>
 <td>File System</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/fs">fs</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_LED|DS_CAP_SYS_LED]]</td>
 <td>On-board LED</td>
-<td><a href="https://github.com/jandelgado/jled">JLed</a></td>
+<td><a href="https://github.com/jandelgado/jled">JLed</a> 4.5.1</td>
 <td><a href="../tree/master/examples/led">led</a><br/>
 <a href="../tree/master/examples/network">network</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]</td>
 <td>System Log</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/log_hw">log_hw</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]]</td>
 <td>System Log on Hardware Serial Line</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/log_hw">log_hw</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]]</td>
 <td>Networking (Wi-Fi)</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/network">network</a><br/>
 <a href="../tree/master/examples/wifimanager">wifimanager</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_RESET|DS_CAP_SYS_RESET]]</td>
 <td>Reset Information</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/reset">reset</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_RTCMEM|DS_CAP_SYS_RTCMEM]]</td>
 <td>RTC Memory</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/rtcmem">rtcmem</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]]</td>
 <td>System Time</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/time">time</a><br/>
 <a href="../tree/master/examples/time_ntp">time_ntp</a><br/>
 <a href="../tree/master/examples/uptime_boottime">uptime_boottime</a></td>
@@ -88,21 +89,21 @@
 <tr>
 <td>[[DS_CAP_SYS_UPTIME|DS_CAP_SYS_UPTIME]]</td>
 <td>Uptime Calculation</td>
-<td><a href="https://github.com/YiannisBourkelis/Uptime-Library">Uptime-Library</a></td>
+<td><a href="https://github.com/YiannisBourkelis/Uptime-Library">Uptime-Library</a> 1.0.0</td>
 <td><a href="../tree/master/examples/uptime">uptime</a><br/>
 <a href="../tree/master/examples/uptime_boottime">uptime_boottime</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]]</td>
 <td>Web Server</td>
-<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a></td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/webserver">webserver</a><br/>
 <a href="../tree/master/examples/app_log_web">app_log_web</a></td>
 </tr>
 <tr>
 <td>[[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]]</td>
 <td>W-Fi Configuration at Runtime</td>
-<td><a href="https://github.com/tzapu/WiFiManager">WiFiManager</a></td>
+<td><a href="https://github.com/tzapu/WiFiManager">WiFiManager</a> 0.15.0</td>
 <td><a href="../tree/master/examples/wifimanager">wifimanager</a><br/>
 <a href="../tree/master/examples/wifimanager_button">wifimanager_button</a></td>
 </tr>
