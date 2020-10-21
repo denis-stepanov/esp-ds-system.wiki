@@ -10,18 +10,18 @@ This capability adds support for a web server. The following fields are implemen
 <th>Default Value</th>
 </tr>
 <tr>
-<td><code>System::web_server</code></td>
+<td><code>ESP8266WebServer System::web_server</code></td>
 <td>Web server</td>
 <td>(empty)</td>
 </tr>
 <tr>
-<td><code>System::web_page</code></td>
+<td><code>String System::web_page</code></td>
 <td>Web page buffer</td>
 <td>(empty)</td>
 </tr>
 </table>
 
-Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. The `web_server` is web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated buffer `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
+Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. The `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
 
 The following methods are available:
 
@@ -30,14 +30,16 @@ The following methods are available:
     void System::sendWebPage();                      // Send a web page
     void (*System::registerWebPages)();              // Hook for registering user-supplied pages
 
-Similarly to the native API, each web page is provided using dedicated function with `void func()` signature. Within the function, a typical page construction process looks as follows:
+Similarly to the native API, each web page has to be provided using dedicated function with `void func()` signature. Within the function, a typical page construction process looks as follows:
 
 1. create page header with the help of `pushHTMLHeader()` function;
 2. add your own content using `web_page += ...` construct;
 3. add page footer with the help of `pushHTMLFooter()` function;
 4. send the resulting web page with the help of `sendWebPage()` function.
 
-See the complete example in the Usage section below.
+See the complete example in the [Usage](#Usage) section below.
+
+`pushHTMLHeader()` will initialize `web_page` buffer with a predefined page header. Among other things, the header will include `viewport` property to make pages look nice on a mobile phone. If a `title` is specified, it will be used as a page title. If [[file system|DS_CAP_SYS_FS]] is enabled, and favicon file is present, it will be referred to. If `redirect` is specified, the page will jump to root page `/` after 5 seconds delay. This is useful when creating small confirmation pages in response to some user actions. Finally, `head_user` is any other header content which needs to be inserted in the page header. The last tag placed in `web_page` buffer by this function is `<body>`, after which user content can be added.
 
 Web server will automatically serve a "System Information" page on `/about` URL.
 
@@ -101,7 +103,8 @@ None.
 * [app_log_web](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/app_log_web)
 
 ### Bugs
-* No default root page is provided. This might change in future.
+* No default root page is provided. This might change in future;
+* Page headers and footers provide only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default, edit `System.cpp` directly.
 
 ### See Also
 None.
