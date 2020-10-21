@@ -25,7 +25,8 @@ Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Ardui
 
 The following methods are available:
 
-    void System::pushHTMLHeader(const String& title = "", const String& head_user = "", bool redirect = false);  // Add standard header to the web page
+    // Add standard header to the web page
+    void System::pushHTMLHeader(const String& title = "", const String& head_user = "", bool redirect = false);
     void System::pushHTMLFooter();                   // Add standard footer to the web page
     void System::sendWebPage();                      // Send a web page
     void (*System::registerWebPages)();              // Hook for registering user-supplied pages
@@ -41,6 +42,14 @@ See the complete example in the [Usage](#Usage) section below.
 
 `pushHTMLHeader()` will initialize `web_page` buffer with a predefined page header. Among other things, the header will include `viewport` property to make pages look nice on a mobile phone. If a `title` is specified, it will be used as a page title. If [[file system|DS_CAP_SYS_FS]] is enabled, and favicon file is present, it will be referred to. If `redirect` is specified, the page will jump to root page `/` after 5 seconds delay. This is useful when creating small confirmation pages in response to some user actions. Finally, `head_user` is any other header content which needs to be inserted in the page header. The last tag placed in `web_page` buffer by this function is `<body>`, after which user content can be added.
 
+`pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This is useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognize these cases more easily.
+
+`sendWebPage()` sends contents of `web_page` to the client.
+
+To inform web server of pages to serve, a void `registerPages()` function has to be created and hooked up to `registerWebPages` field. Inside the function, a native ESP8266WebServer method of registering page should be used, e.g.:
+
+    System::web_server.on("/", serveRoot);
+
 Web server will automatically serve a "System Information" page on `/about` URL.
 
 ### Requires
@@ -48,8 +57,9 @@ Web server will automatically serve a "System Information" page on `/about` URL.
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) - web server implementation
 
 ### Cooperates With
-* [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, additional page `/log` will be activated to browse the log.
-* [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — if file system is enabled, a favicon file `/favicon.png` will be automatically probed and served if present.
+* [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, additional page `/log` will be activated to browse the log;
+* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, served pages will be logged along with the IP-address of the client;
+* [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — if file system is enabled, a favicon file `/favicon.png` will be automatically probed and served if present;
 * [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — since Wi-Fi manager brings its own web server, the existing web server will shut down for the time that the manager is active, in order to avoid conflict.
 
 Many capabilities, when enabled, contribute status lines to the "System Information" page.
@@ -104,7 +114,8 @@ None.
 
 ### Bugs
 * No default root page is provided. This might change in future;
-* Page headers and footers provide only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default, edit `System.cpp` directly.
+* Page headers and footers provide only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default, edit `System.cpp` directly;
+* Unconditionally claiming 2 kB of RAM for web page buffer might not be appropriate for some applications. This might be made configurable in future.
 
 ### See Also
 None.
