@@ -42,19 +42,33 @@ See the complete example in the [Usage](#Usage) section below.
 
 `pushHTMLHeader()` will initialize `web_page` buffer with a predefined page header. Among other things, the header will include `viewport` property to make pages look nice on a mobile phone. If a `title` is specified, it will be used as a page title. If [[file system|DS_CAP_SYS_FS]] is enabled, and favicon file is present, it will be referred to. If `redirect` is specified, the page will jump to root page `/` after 5 seconds delay. This is useful when creating small confirmation pages in response to some user actions. Finally, `head_user` is any other header content which needs to be inserted in the page header. The last tag placed in `web_page` buffer by this function is `<body>`, after which user content can be added.
 
-`pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This is useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognize these cases more easily.
+`pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This is useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognizing such cases more easily.
 
 `sendWebPage()` sends contents of `web_page` to the client.
 
-To inform web server of pages to serve, a void `registerPages()` function has to be created and hooked up to `registerWebPages` field. Inside the function, a native ESP8266WebServer method of registering page should be used, e.g.:
+To inform web server of pages to serve, a `void registerPages()` function has to be created and hooked up to `registerWebPages` field:
+
+    void (*System::registerWebPages)() = registerPages;
+
+This can be done in a global section, or in `setup()` (before calling `System::begin()`). Inside the function, a native ESP8266WebServer method of registering page should be used, i.e.:
 
     System::web_server.on("/", serveRoot);
 
-Web server will automatically serve a "System Information" page on `/about` URL.
+Favicon file must be called `favicon.png`, be of a PNG type and provide an icon of 192x192 px. You can load it to the file system root folder using [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin). This operation will erase any other information on the file system.
+
+Web server will automatically serve a "System Information" page on `/about` URL. If you want to inform user about it, you need to add a link on your own pages. The page provides a lot of information about controller configuration; the exact output depends on the capabilities that have been enabled. Lines that are always provided include:
+
+* CPU and flash memory information;
+* memory heap status;
+* ESP8266 Arduino Core components version;
+* version of DS-System library and the list of enabled capabilities.
+
+If [[application log|DS_CAP_APP_LOG]] is enabled, a `/log` page containing log browser will be served. See the capability description for more information.
 
 ### Requires
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network capability
-* [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) - web server implementation
+* [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — web server implementation
+* [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin) — if you need to upload favicon
 
 ### Cooperates With
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, additional page `/log` will be activated to browse the log;
@@ -81,7 +95,7 @@ None.
         System::sendWebPage();
     }
 
-    // Let web server know we have a page to serve
+    // Let the web server know we have a page to serve
     void registerPages() {
         System::web_server.on("/", serveRoot);
         // .. more pages
@@ -95,6 +109,8 @@ None.
     void loop() {
         System::update();
     }
+
+To avoid cluttering the main sketch with bulky web pages code, it is often convenient to dump them into a separate `web.cpp` file next to the `.ino` file. Arduino IDE will automatically compile and link it to the sketch.
 
 ### Mandatory Calls
 <table>
@@ -114,8 +130,9 @@ None.
 
 ### Bugs
 * No default root page is provided. This might change in future;
-* Page headers and footers provide only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default, edit `System.cpp` directly;
-* Unconditionally claiming 2 kB of RAM for web page buffer might not be appropriate for some applications. This might be made configurable in future.
+* Page headers and footers support only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default appearance, edit `System.cpp` directly;
+* Unconditionally claiming 2 kB of RAM for a web page buffer might not be appropriate for some applications. This might be made configurable in future. For now, one can change the limit directly in `System.cpp`;
+* The function registering web pages by assignment to `System::registerWebPages` cannot itself be named `void registerWebPages()`. This will compile and run, but not work for an obscure reason. Any other name is fine.
 
 ### See Also
 None.
