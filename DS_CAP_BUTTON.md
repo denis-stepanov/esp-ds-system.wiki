@@ -20,9 +20,9 @@ The following fields are implemented:
 
 `button` object provides direct access to AceButton API, should you need it. The library provides the following methods:
 
-      void (*System::onButtonInit)();         // User code to initialize button
-      // Hook to be called when button is operated
-      void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state);
+    void (*System::onButtonInit)();         // User code to initialize button
+    // Hook to be called when button is operated
+    void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state);
 
 AceButton, by default, initializes button to respond on short key presses. If you need to override this, or to add some other modes, put your code in a function (say, `void myButtonInit()`) and assign it in your sketch to `onButtonInit` as follows:
 
