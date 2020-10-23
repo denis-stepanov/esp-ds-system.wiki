@@ -31,7 +31,7 @@ This capability adds support for wireless networking. The following fields are i
 </tr>
 </table>
 
-Configuring `hostname` is not mandatory for networking to work, but you might want to alter it if you care how other devices in the network see your ESP8266, or if you plan to use [[mDNS|DS_CAP_MDNS]].
+Configuring `hostname` is not mandatory for networking to work, but you might want to alter it if you care how other devices in the network will see your ESP8266, or if you plan to use [[mDNS|DS_CAP_MDNS]] or [[Wi-Fi manager|DS_CAP_WIFIMANAGER]].
 
 If [[Wi-Fi manager|DS_CAP_WIFIMANAGER]] is enabled, the fields `wifi_ssid` and `wifi_pass` fields become unavailable. The field `time_server` is only available when [[time|DS_CAP_SYS_TIME]] is enabled.
 
@@ -49,7 +49,7 @@ The capability implements the following methods:
 
 `connectNetwork()` will connect to a pre-configured network. This function is automatically called from `System::begin()`; you do not have to use it under normal circumstances. [[System LED|DS_CAP_SYS_LED]], if enabled, will glow on startup while the network is being connected. Network connection timeout is 20 s. If connection was unsuccesful, LED will blink three times. Upon successful connection, LED is turned off and can be used for other tasks.
 
-`networkIsConnected()` can be used to test if network is connected in a given moment of time.
+`networkIsConnected()` can be used to test if network is connected at a given moment of time.
 
 `getNetworkName()` will return the name of the network. In absence of Wi-Fi manager, this name should normally match what's configured in the `System::wifi_ssid` field. When Wi-Fi manager is used, the network name will be fetched from credentials stored on flash.
 
