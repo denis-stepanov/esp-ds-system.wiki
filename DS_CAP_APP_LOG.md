@@ -41,7 +41,7 @@ One important feature of this capability is a built-in log browser (requires [[w
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, one can use `copy_to_syslog` parameter to echo the log line into syslog;
 * [[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]] — if time is enabled, log entries will be timestamped. Also, application startup timestamp will be logged on a first time synchronization event (in the case of NTP, this usually happens 1-2 seconds after system boot);
 * [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, additional `/log` page will be served, providing web browsing of the log. Also, "System Information" page will display current and max log size numbers;
-* [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, network reconfiguration by user will be logged;
+* [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, network reconfiguration by user will be logged.
 
 ### Conflicts With
 None.
