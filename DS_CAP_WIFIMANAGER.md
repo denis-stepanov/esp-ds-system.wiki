@@ -14,16 +14,14 @@ The following methods are available:
 
 The temporary access point is protected by a password which is always 8 chars long and is built on a basis of `System::hostname`. The SSID (hostname) and this password could be marked on a device to inform end user about network credentials needed to configure Wi-Fi.
 
-The way `configureNetwork()` is invoked depends on a sketch logic. Functions `requestNetworkConfiguration()` and `needsNetworkConfiguration()` provide some assistance with that. `requestNetworkConfiguration()` will set up a flag that Wi-Fi configuration has been requested, and `needsNetworkConfiguration()` can be used to check that flag. For instance, if Wi-Fi manager needs to be activated by a long button press, the algorithm could look as follows:
+The way `configureNetwork()` is invoked depends on a sketch logic. Functions `requestNetworkConfiguration()` and `needsNetworkConfiguration()` provide some assistance with that. `requestNetworkConfiguration()` will set up a flag that Wi-Fi configuration has been requested, and `needsNetworkConfiguration()` can be used to check that flag. For instance, if Wi-Fi manager needs to be activated by a button long press, the algorithm could look as follows:
 
 1) configure button callback to call `requestNetworkConfiguration()` on long press;
 2) in `loop()`, check `needsNetworkConfiguration()` and call `configureNetwork()` if needed. The flag gets reset on exit from `configureNetwork()`.
 
-If [[on-board button|DS_CAP_BUTTON]] is active, this sequence will be automatically enabled, with a long-press delay of 1 s.
+If [[on-board button|DS_CAP_BUTTON]] is active, this sequence will be automatically enabled, with a long-press delay of 1 s. See complete example in the [[Usage|#Usage]] below.
 
 For another common pattern of entering Wi-Fi manager if button is pressed on boot, `setup()` could read a momentary button value and call `configureNetwork()` directly, without using other functions.
-
-
 
 ### Requires
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network capability
