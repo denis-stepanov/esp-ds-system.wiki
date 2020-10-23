@@ -3,14 +3,14 @@
 ### Description
 This capability adds support for multicast DNS, i.e., possibility to contact controller via its hostname, without relying on intermediate DNS server.
 
-This capability has no user interface; you just need to enable it in `MySystem.h` and make sure that your controller connects to network by some means (see [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]]).
+This capability has no user interface; you just need to enable it in `MySystem.h` and make sure that your controller connects to network by some means (see [[network|DS_CAP_SYS_NETWORK]]).
 
 ### Requires
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network capability
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) - mDNS implementation
 
 ### Cooperates With
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its `System Information` page will include `mDNS Hostname` line with hostname information.
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its "System Information" page will include "mDNS Hostname" line with hostname information.
 
 ### Conflicts With
 None.
