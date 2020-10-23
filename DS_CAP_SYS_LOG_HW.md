@@ -1,7 +1,7 @@
 ## DS_CAP_SYS_LOG_HW — System Log on Hardware Serial Line
 
 ### Description
-This capability adds support for a [[syslog|DS_CAP_SYS_LOG]] on hardware serial line (supported by `Serial` class). For description of what syslog can do, see its page ([[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]). The serial link is initialized with the speed of 115200 bod and uses default serial settings, i.e. 8-N-1. Non-standard configurations (like different speed or use of `Serial1` instead of `Serial`) can be achieved by changing few lines in `System.cpp`.
+This capability adds support for a [[syslog|DS_CAP_SYS_LOG]] on hardware serial line (supported by `Serial` class). For description of what syslog can do, see [[its page|DS_CAP_SYS_LOG]]. The serial link is initialized with the speed of 115200 bod and uses default serial settings, i.e. 8-N-1. Non-standard configurations (like different speed or use of `Serial1` instead of `Serial`) can be achieved by changing few lines in `System.cpp`.
 
 ### Requires
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — syslog implementation
@@ -10,12 +10,12 @@ This capability adds support for a [[syslog|DS_CAP_SYS_LOG]] on hardware serial 
 Since this capability is considered as implementation of syslog, you do not need to define the parent capability [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] explicitly. If not found, its definition will be automatically enabled.
 
 ### Cooperates With
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its `System Information` page will include a line about serial link configuration.
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its "System Information" page will include a line about serial link configuration.
 
 ### Conflicts With
 * [[DS_CAP_SYS_LED|DS_CAP_SYS_LED]] — in some boards, like ESP-01, the on-board LED is controlled by a serial TX pin. This means that, if both LED and syslog capabilities are enabled, a conflict over pin control may happen. Both features will likely misbehave in this case. To decrease such possibility, library will issue a compilation warning:
 
-        #warning "In ESP8266, capabilities DS_CAP_SYS_LED and DS_CAP_SYS_LOG_HW may conflict on a pin. Define DS_LED_VS_SERIAL_CHECKED_OK to suppress this warning"
+      #warning "In ESP8266, capabilities DS_CAP_SYS_LED and DS_CAP_SYS_LOG_HW may conflict on a pin. Define DS_LED_VS_SERIAL_CHECKED_OK to suppress this warning"
 
     In many cases, serial TX and on-board LED will use different pins. It is also possible to reallocate serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). The library has no means to detect if there would be actually a conflict in your case or not. If you are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
 
