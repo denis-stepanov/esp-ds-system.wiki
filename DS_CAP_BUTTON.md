@@ -3,13 +3,28 @@
 ### Description
 This capability adds support for an on-board button. It is a thin interface to [AceButton](https://github.com/bxparks/AceButton) for specific case of boards which come with a button on board, such as NodeMCU or WittyCloud. In principle, you could use it with an external button too, if you hook it up to ESP8266 GPIO0 in "active low" mode. The library initializes the button pin as `INPUT_PULLUP`. Pin number is determined by a macro `BUTTON_BUILTIN` (`0` by default); if your pin is different, set this macro in `MySystem.h`.
 
-The library provides the following methods:
+The following fields are implemented:
 
-      ace_button::AceButton System::button;   // Builtin button on pin BUTTON_BUILTIN (0 by default)
+<table>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default Value</th>
+</tr>
+<tr>
+<td><code>ace_button::AceButton System::button</code></td>
+<td>Builtin button</td>
+<td><code>BUTTON_BUILTIN</code></td>
+</tr>
+</table>
+
+`button` object provides direct access to AceButton API, should you need it. The library provides the following methods:
+
       void (*System::onButtonInit)();         // User code to initialize button
-      void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state); // Hook to be called when button is operated
+      // Hook to be called when button is operated
+      void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state);
 
-`button` object provides direct access to AceButton API, should you need it. AceButton, by default, initializes button to respond on short key presses. If you need to override this, or to add some other modes, put your code in a function (say, `void myButtonInit()`) and assign it in your sketch to `onButtonInit` as follows:
+AceButton, by default, initializes button to respond on short key presses. If you need to override this, or to add some other modes, put your code in a function (say, `void myButtonInit()`) and assign it in your sketch to `onButtonInit` as follows:
 
     void (*System::onButtonInit)() = myButtonInit;
 
@@ -19,7 +34,7 @@ What the button will do is determined by the `onButtonPress` function. The funct
 * [AceButton](https://github.com/bxparks/AceButton) — button support implementation
 
 ### Cooperates With
-* [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, button long press for 5 seconds will trigger Wi-Fi manager.
+* [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, button long press will trigger Wi-Fi manager.
 
 ### Conflicts With
 None.
