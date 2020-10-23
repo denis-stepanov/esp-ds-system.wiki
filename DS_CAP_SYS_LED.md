@@ -1,20 +1,36 @@
 ## DS_CAP_SYS_LED — On-board LED
 
 ### Description
-This capability adds support for an on-board LED. LED pin is determined by `LED_BUILTIN` macro, which is normally set up automatically with the board selection in Arduino. If you are using a `Generic ESP8266 Module`, be sure to select the right pin via `Tools` -> `Builtin Led` Arduino menu (it is `1` for ESP-01 and `2` for ESP-01S).
+This capability adds support for an on-board LED. The following fields are implemented:
 
-The actual LED functionality is implemented with JLed library. DS-System library exposes `System::led` object which gives full access to JLed methods.
+<table>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default Value</th>
+</tr>
+<tr>
+<td><code>JLed System::led</code></td>
+<td>Builtin LED</td>
+<td><code>LED_BUILTIN</code></td>
+</tr>
+</table>
+
+LED pin is determined by `LED_BUILTIN` macro, which is normally set up automatically with the board selection in Arduino. If you are using a `Generic ESP8266 Module`, be sure to select the right pin via `Tools` -> `Builtin Led` Arduino menu (it is `1` for ESP-01 and `2` for ESP-01S).
+
+The actual LED functionality is implemented with [JLed](https://github.com/jandelgado/jled) library. DS-System library exposes `led` object which gives full access to JLed methods.
 
 ### Requires
 * [JLed](https://github.com/jandelgado/jled) — LED support library
 
 ### Cooperates With
-* [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled in presence of LED capability, its `System::connectNetwork()` will change signature to take an optional LED object. If passed, it will be used to signal Wi-Fi connection progress.
+* [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled in presence of LED capability, its `System::connectNetwork()` will change signature to take an optional LED object. If passed, it will be used to signal Wi-Fi connection progress;
+* [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, the LED will be lit steadily while Wi-Fi manager is running.
 
 ### Conflicts With
 * [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]] — in some boards, like ESP-01, the on-board LED is controlled by a serial TX pin. This means that, if both LED and syslog capabilities are enabled, a conflict over pin control may happen. Both features will likely misbehave in this case. To decrease such possibility, library will issue a compilation warning:
 
-        #warning "In ESP8266, capabilities DS_CAP_SYS_LED and DS_CAP_SYS_LOG_HW may conflict on a pin. Define DS_LED_VS_SERIAL_CHECKED_OK to suppress this warning"
+      #warning "In ESP8266, capabilities DS_CAP_SYS_LED and DS_CAP_SYS_LOG_HW may conflict on a pin. Define DS_LED_VS_SERIAL_CHECKED_OK to suppress this warning"
 
     In many cases, serial TX and on-board LED will use different pins. It is also possible to reallocate serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). The library has no means to detect if there would be actually a conflict in your case or not. If you are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
 
