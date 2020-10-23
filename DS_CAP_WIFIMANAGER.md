@@ -29,7 +29,7 @@ For another common pattern of entering Wi-Fi manager if button is pressed on boo
 
 ### Cooperates With
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network connection routine on startup will use hardcoded network credentials in absence of Wi-Fi manager, and will rely on credentials stored in flash memory in presence of Wi-FI manager. If network name in flash memory turns out to be empty, no connection attempt will be made; user will have to configure network credentials in order to proceed;
-* [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]] — if syslog is enabled, Wi-Fi manager entry and exit will be logged;
+* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, Wi-Fi manager entry and exit will be logged;
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, network reconfiguration by user will be logged;
 * [[DS_CAP_SYS_LED|DS_CAP_SYS_LED]] — if system LED is enabled, it will be lit steadily while Wi-Fi manager is running;
 * [[DS_CAP_BUTTON|DS_CAP_BUTTON]] — if system button is enabled, long press will activate Wi-Fi manager;
