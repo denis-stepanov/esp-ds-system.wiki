@@ -10,22 +10,22 @@ This capability adds support for application identification. The following field
 <th>Default Value</th>
 </tr>
 <tr>
-<td><code>System::app_name</code></td>
+<td><code>const char *System::app_name</code></td>
 <td>Application Name</td>
 <td><code>My Program</code></td>
 </tr>
 <tr>
-<td><code>System::app_version</code></td>
+<td><code>const char *System::app_version</code></td>
 <td>Application Version</td>
 <td><code>0.1</code></td>
 </tr>
 <tr>
-<td><code>System::app_build</code></td>
+<td><code>const char *System::app_build</code></td>
 <td>Application Build</td>
 <td><code>__DATE__ " " __TIME__</code> (e.g., <code>Sep 22 2020 22:40:48</code>)</td>
 </tr>
 <tr>
-<td><code>System::app_url</code></td>
+<td><code>const char *System::app_url</code></td>
 <td>Application Web Site</td>
 <td>(empty)</td>
 </tr>
