@@ -5,6 +5,21 @@ This capability adds support for a file system. For this to work, you need to en
 
 The file system used is LittleFS. It is possible to change to SPIFFS with manual one-line change in the library. LittleFS was observed to make controller more responsive in general, and is a recommended choice.
 
+The following fields are implemented:
+
+<table>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default Value</th>
+</tr>
+<tr>
+<td><code>fs::FS& System::fs</code></td>
+<td>File System</td>
+<td><code>LittleFS</code></td>
+</tr>
+</table>
+
 Library provides just a wrapper around the file system object, `System::fs`. The file system API is the native one of LittleFS or SPIFFS (they are compatible).
 
 ### Requires
