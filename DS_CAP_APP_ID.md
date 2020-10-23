@@ -41,7 +41,7 @@ None.
 
 * [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]] — if syslog is enabled, application identification will be printed on startup.
 
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, it's `System Information` page will include `Program` line with application identification.
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, it's "System Information" page will include "Program" line with application identification.
 
 ### Conflicts With
 None.
