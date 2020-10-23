@@ -19,7 +19,7 @@ The way `configureNetwork()` is invoked depends on a sketch logic. Functions `re
 1) configure button callback to call `requestNetworkConfiguration()` on long press;
 2) in `loop()`, check `needsNetworkConfiguration()` and call `configureNetwork()` if needed. The flag gets reset on exit from `configureNetwork()`.
 
-If [[on-board button|DS_CAP_BUTTON]] is active, this sequence will be automatically enabled, with a long-press delay of 5 s.
+If [[on-board button|DS_CAP_BUTTON]] is active, this sequence will be automatically enabled, with a long-press delay of 1 s.
 
 For another common pattern of entering Wi-Fi manager if button is pressed on boot, `setup()` could read a momentary button value and call `configureNetwork()` directly, without using other functions.
 
@@ -50,7 +50,8 @@ None.
     void setup() {
         System::begin();
         System::log->println("Long press button to enter Wi-Fi Manager");
-        System::log->printf("Once active, connect to configuration network '%s', password '%s', and follow instructions\n",
+        System::log->printf("Once active, connect to configuration network '%s', password '%s',"
+            " and follow instructions\n",
             System::hostname, System::getNetworkConfigPassword().c_str());
     }
 
