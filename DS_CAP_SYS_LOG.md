@@ -3,7 +3,22 @@
 ### Description
 This capability adds support for a system log ("syslog" for short). Syslog is normally used to print diagnostic messages, such as startup or shutdown, as well as various program error conditions. It is more of interest for controller programmer than for end user.
 
-The library exposes a `Print *System::log` object (a pointer to Arduino `Print` class). This means that a whole multitude of printing methods (`print()`, `println()`, `printf()`, ...) is available. You have to include a newline into log message (or use `println()`).
+The following fields are implemented:
+
+<table>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default Value</th>
+</tr>
+<tr>
+<td><code>Print *System::log</code></td>
+<td>System log</td>
+<td><code>&Serial</code></td>
+</tr>
+</table>
+
+The library exposes a `log` object (a pointer to Arduino `Print` class). This means that a whole multitude of printing methods (`print()`, `println()`, `printf()`, ...) is available. You have to include a newline into log message (or use `println()`).
 
 `Print` class by itself does not specify where the log would go ("log sink"). For this, a more specialized initialization must be done. Currently supported is the standard ESP8266 option of [[hardware serial line|DS_CAP_SYS_LOG_HW]]. Other potential sinks (not implemented) include software serial, file, network socket (TCP or UDP), or even an on-board screen (where available).
 
@@ -58,7 +73,7 @@ Note that while this capability per se does not require `System::begin()` call, 
 * [log_hw](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/log_hw)
 
 ### Bugs
-* It would be more consistent and elegant to have `System::log` as `Print &` rather than `Print *`, but I did not manage to initialize it reliably (see [[Weak Initializations|Design#weak-initializations]]);
+* It would be more consistent and elegant to have `System::log` as `Print &` rather than `Print *`, but I did not manage to initialize it reliably (see [[weak initializations|Design#weak-initializations]]);
 * For historical reason, assignment of `Serial` log sink is currently done in the generic log section rather under hardware serial option. This problem has no user-visible effect and will be fixed in future version of the library. For the same reason, if `DS_CAP_SYS_LOG` is defined without `DS_CAP_SYS_LOG_HW`, the log would be still sent to `Serial`, but without proper initialization; i.e., nothing will be printed.
 
 ### See Also
