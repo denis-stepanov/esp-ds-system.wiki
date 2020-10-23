@@ -13,7 +13,7 @@ Example of uptime string: `9 days 02:29:43`. Example of boot string: `2020/10/11
 
 ### Cooperates With
 * [[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]] — if time is enabled, the call `getBootTimeStr()` becomes available;
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, it's `System Information` page will include `System Uptime` line with uptime information.
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its "System Information" page will include "System Uptime" line with uptime information.
 
 ### Conflicts With
 None.
@@ -49,7 +49,7 @@ None.
 * [uptime_boottime](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/uptime_boottime)
 
 ### Bugs
-* As per the Uptime-Library implementation, uptime calculation `getUptimeStr()` has to be called at least once every 49 days in order to compute uptime correctly. Since uptime is shown on `About` web page, it is probably good enough. If unsure, call it yourself from time to time from your sketch. This might be changed in future versions of the library;
+* As per the Uptime-Library implementation, uptime calculation `getUptimeStr()` has to be called at least once every 49 days in order to compute uptime correctly. Since uptime is shown on "System Information" web page, it is probably good enough. If unsure, call it yourself from time to time from your sketch. This might be changed in future versions of the library;
 * Returned boot time seems to slightly drift with time. The reason for this has yet to be understood, but it looks like regular time correction is not being properly accounted for.
 
 ### See Also
