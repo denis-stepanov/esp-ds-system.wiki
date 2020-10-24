@@ -19,17 +19,29 @@ This capability adds support for a web server. The following fields are implemen
 <td>Web page buffer</td>
 <td>(empty)</td>
 </tr>
+<tr>
+<td><code>void (*System::registerWebPages)()</code></td>
+<td>Hook for registering user-supplied pages</td>
+<td><code>nullptr</code></td>
+</tr>
 </table>
 
 Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. The `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
 
-The following methods are available:
+To inform web server of pages to serve, a `void registerPages()` function has to be created and hooked up to the `registerWebPages` field:
+
+    void (*System::registerWebPages)() = registerPages;
+
+This can be done in a global section, or in `setup()` (before calling `System::begin()`). Inside the function, a native ESP8266WebServer method of registering page should be used, i.e.:
+
+    System::web_server.on("/", serveRoot);
+
+The following methods are available to assist with web page construction:
 
     // Add standard header to the web page
     void System::pushHTMLHeader(const String& title = "", const String& head_user = "", bool redirect = false);
     void System::pushHTMLFooter();                   // Add standard footer to the web page
     void System::sendWebPage();                      // Send a web page
-    void (*System::registerWebPages)();              // Hook for registering user-supplied pages
 
 Similarly to the native API, each web page has to be provided using dedicated function with `void func()` signature. Within the function, a typical page construction process looks as follows:
 
@@ -45,14 +57,6 @@ See the complete example in the [Usage](#Usage) section below.
 `pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This is useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognizing such cases more easily.
 
 `sendWebPage()` sends contents of `web_page` to the client.
-
-To inform web server of pages to serve, a `void registerPages()` function has to be created and hooked up to `registerWebPages` field:
-
-    void (*System::registerWebPages)() = registerPages;
-
-This can be done in a global section, or in `setup()` (before calling `System::begin()`). Inside the function, a native ESP8266WebServer method of registering page should be used, i.e.:
-
-    System::web_server.on("/", serveRoot);
 
 Favicon file must be called `favicon.png`, be of a PNG type and provide an icon of 192x192 px. You can load it to the file system root folder using [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin). This operation will erase any other information on the file system.
 
