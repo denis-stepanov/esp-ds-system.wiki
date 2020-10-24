@@ -54,6 +54,7 @@ Nearly all other examples use syslog on hardware serial to print some output, so
 
 ### Bugs
 * For historical reason, assignment of `Serial` log sink is currently done in the generic log section rather under hardware serial option. This problem has no user-visible effect and will be fixed in future version of the library. For the same reason, if DS_CAP_SYS_LOG is defined without DS_CAP_SYS_LOG_HW, the log would be still sent to `Serial`, but without proper initialization; i.e., nothing will be printed.
+* In the latest Arduino IDE (1.8.13), serial communication via this capability seems to be out of sync for first few seconds after programming a sketch. If controller is reset via reset button, communication works OK.
 
 ### See Also
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]
