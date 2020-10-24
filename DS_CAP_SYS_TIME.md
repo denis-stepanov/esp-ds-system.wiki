@@ -49,7 +49,7 @@ Refer to the list of available zones in the file `TZ.h` in the ESP8266 Arduino C
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, time synchronization event will be sent to it;
 * [[DS_CAP_SYS_UPTIME|DS_CAP_SYS_UPTIME]] — if uptime support is enabled, an additional function `getBootTimeStr()` will become available, returning boot time string. Boot time will be equally reported on web server `System Information` page, if enabled;
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled, time will sync automatically from NTP. Also, additional functions will be made available to set or query the NTP server name;
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its `System Information` page will include information about current time, status of time synchronization, as well as information on a time server used.
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its "System Information" page will include information about current time, status of time synchronization, as well as information on a time server used.
 
 ### Conflicts With
 None.
