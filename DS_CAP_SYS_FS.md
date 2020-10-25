@@ -62,7 +62,7 @@ None.
 
 ### Bugs
 * Choice between LittleFS and SPIFFS should have been made user-configurable;
-* If web server is enabled, compilation will emit a warning about SPIFFS deprecation, even if LittleFS is used. This is because "System Information" page tries to probe file system type at runtime. This logic could have been improved by compile-time probing.
+* If web server is enabled, compilation will emit a warning about SPIFFS deprecation, even if LittleFS is used (issue [#3](../issues/3)). This is because "System Information" page tries to probe file system type at runtime. This logic could have been improved by compile-time probing.
 
 ### See Also
 None.
