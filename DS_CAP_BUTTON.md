@@ -16,15 +16,19 @@ The following fields are implemented:
 <td>Builtin button</td>
 <td><code>BUTTON_BUILTIN</code></td>
 </tr>
+<tr>
+<td><code>void (*System::onButtonInit)()</code></td>
+<td>User code to initialize button</td>
+<td><code>nullptr</code></td>
+</tr>
+<tr>
+<td><code>void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state)</code></td>
+<td>Hook to be called when button is operated</td>
+<td><code>nullptr</code></td>
+</tr>
 </table>
 
-`button` object provides direct access to AceButton API, should you need it. The library provides the following methods:
-
-    void (*System::onButtonInit)();         // User code to initialize button
-    // Hook to be called when button is operated
-    void (*System::onButtonPress)(ace_button::AceButton* button, uint8_t event_type, uint8_t button_state);
-
-AceButton, by default, initializes button to respond on short key presses. If you need to override this, or to add some other modes, put your code in a function (say, `void myButtonInit()`) and assign it in your sketch to `onButtonInit` as follows:
+`button` object provides direct access to AceButton API, should you need it. AceButton, by default, initializes button to respond on short key presses. If you need to override this, or to add some other modes, put your code in a function (say, `void myButtonInit()`) and assign it in your sketch to `onButtonInit` as follows:
 
     void (*System::onButtonInit)() = myButtonInit;
 
