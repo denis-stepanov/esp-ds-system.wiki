@@ -108,7 +108,7 @@ None.
 * [wifimanager](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/wifimanager)
 
 ### Bugs
-* Network reconnection (e.g., if access point goes down) is not specifically monitored and will not be signalled with LED;
+* Network reconnection (e.g., if access point goes down) is not specifically monitored and will not be signalled with LED ([issue #6](../issues/6));
 * In ESP8266 several time servers could be configured, but `getTimeServer()` will return only the first one used.
 
 ### See Also
