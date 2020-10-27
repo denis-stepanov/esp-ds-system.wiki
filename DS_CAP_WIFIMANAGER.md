@@ -25,7 +25,7 @@ For another common pattern of entering Wi-Fi manager if button is pressed on boo
 
 ### Requires
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network capability
-* [Wi-FiManager](https://github.com/tzapu/WiFiManager) — Wi-Fi manager implementation
+* [Wi-Fi Manager](https://github.com/tzapu/WiFiManager) — Wi-Fi manager implementation
 
 ### Cooperates With
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network connection routine on startup will use hardcoded network credentials in absence of Wi-Fi manager, and will rely on credentials stored in flash memory in presence of Wi-FI manager. If network name in flash memory turns out to be empty, no connection attempt will be made; user will have to configure network credentials in order to proceed;
