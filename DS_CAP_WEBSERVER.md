@@ -26,7 +26,7 @@ This capability adds support for a web server. The following fields are implemen
 </tr>
 </table>
 
-Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. The `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
+Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
 
 To inform web server of pages to serve, a `void registerPages()` function has to be created and hooked up to the `registerWebPages` field:
 
@@ -72,7 +72,7 @@ If [[application log|DS_CAP_APP_LOG]] is enabled, a `/log` page containing log b
 ### Requires
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network capability
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — web server implementation
-* [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin) — if you need to upload favicon
+* [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin) — if you need to upload a favicon
 
 ### Cooperates With
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, additional page `/log` will be activated to browse the log;
@@ -133,9 +133,9 @@ To avoid cluttering the main sketch with bulky web pages code, it is often conve
 * [app_log_web](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/app_log_web)
 
 ### Bugs
-* No default root page is provided. This might change in future;
+* No default root page is provided. This might change in future (issue [#11](../issues/11));
 * Page headers and footers support only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default appearance, edit `System.cpp` directly;
-* Unconditionally claiming 2 kB of RAM for a web page buffer might not be appropriate for some applications. This might be made configurable in future. For now, one can change the limit directly in `System.cpp`;
+* Unconditionally claiming 2 kB of RAM for a web page buffer might not be appropriate for some applications. This might be made configurable in future (issue [#12](../issues/12)). For now, one can change the limit directly in `System.cpp`;
 * The function registering web pages by assignment to `System::registerWebPages` cannot itself be named `void registerWebPages()`. This will compile and run, but not work for an obscure reason. Any other name is fine.
 
 ### See Also
