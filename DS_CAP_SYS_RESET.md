@@ -55,7 +55,7 @@ None.
 * [reset](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/reset)
 
 ### Bugs
-* Returning reset reason as a string, as well as allowing triggering a reset would be obvious additions.
+* Returning reset reason as a string, as well as allowing triggering a reset would be obvious additions (issue [#7](../issues/7)).
 
 ### See Also
 None.
