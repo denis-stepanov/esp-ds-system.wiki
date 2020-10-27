@@ -62,7 +62,7 @@ None.
 * [rtcmem](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/rtcmem)
 
 ### Bugs
-* This API is not very convenient to store strings. This may be added in future
+* This API is not very convenient to store strings. This may be added in future (issue [#8](../issues/8))
 
 ### See Also
 None.
