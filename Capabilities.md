@@ -23,7 +23,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <tr>
 <td>[[DS_CAP_BUTTON|DS_CAP_BUTTON]]</td>
 <td>On-board Button</td>
-<td><a href="https://github.com/bxparks/AceButton">AceButton</a> 1.5.0</td>
+<td><a href="https://github.com/bxparks/AceButton">AceButton</a> 1.6.1</td>
 <td><a href="../tree/master/examples/button">button</a><br/>
 <a href="../tree/master/examples/wifimanager_button">wifimanager_button</a>
 </td>
@@ -43,7 +43,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <tr>
 <td>[[DS_CAP_SYS_LED|DS_CAP_SYS_LED]]</td>
 <td>On-board LED</td>
-<td><a href="https://github.com/jandelgado/jled">JLed</a> 4.5.1</td>
+<td><a href="https://github.com/jandelgado/jled">JLed</a> 4.5.2</td>
 <td><a href="../tree/master/examples/led">led</a><br/>
 <a href="../tree/master/examples/network">network</a></td>
 </tr>
