@@ -43,7 +43,7 @@ Unlike weak function assignment, assignment of global variables in libraries is 
 
 ### Optimizations
 
-The library was not specifically designed with a smallest footprint in mind. Nevertheless, several things might help keeping its size contained:
+The library was not specifically designed with the smallest footprint in mind. Nevertheless, several things might help keeping its size contained:
 
 1. Use of C pre-processor (see above) allows to compile in only the code that is needed;
 2. All strings in the library are declared as `PROGMEM` strings (i.e., put in flash memory instead of RAM);
