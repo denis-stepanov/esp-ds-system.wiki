@@ -1,14 +1,14 @@
 ## DS_CAP_TIMERS — Timer Support
 
 ### Description
-This capability add support for timers, used to execute certain actions in future. The way to define future event is determined by timer type. Grossly, there are two ways of designating future time: absolute (when system has notion of system time and can be programmed for a future timestamp) and relative (when system does not have notion of time but can be programmed for some time in future using some time counting technique relative to the original time point). The library supports several timer types:
+This capability add support for timers, used to execute certain actions in future. The way to define future event is determined by the timer type. Grossly, there are two ways of designating future time: absolute — when system has notion of system time and can be programmed for a future timestamp — and relative — when system does not have notion of time but can be programmed for some point in future using some time counting technique relative to the original time point. The library supports several timer types:
 
 * [[Absolute timer|DS_CAP_TIMERS_ABS]] — fires at a given time in future
 * [[Solar timer|DS_CAP_TIMERS_SOLAR]] — fires at sun-related event (sunrise or sunset)
 * [[Countdown timer (absolute)|DS_CAP_TIMERS_COUNT_ABS]] — fires after some time period from now (implemented via absolute time)
 * [[Countdown timer (ticker)|DS_CAP_TIMERS_COUNT_TICK]] — fires after some time period from now (implemented via `Ticker` function)
 
-Timer actions are specified using a string called "action". When timer event fires, the library calls a user-defined callback function, which can check the timer "action" property in order to decide which code to execute.
+Timer actions are specified using a string called "action". When a timer event fires, the library calls a user-defined callback function, which can check the timer "action" property in order to decide which code to execute.
 
 This capability defines an abstract timer interface (`ds::Timer` class); in order to actually use a timer, user has to select one of the four timer implementations listed above. `ds::Timer` class has the following fields implemented:
 
@@ -57,7 +57,29 @@ This capability defines an abstract timer interface (`ds::Timer` class); in orde
 </tr>
 </table>
 
-Marking timer as transient will render it unusable (destroy) after firing once. This normally only has meaning in the context of collection of timers, in which case the timer will be deleted from collection.
+Marking timer as transient will render it unusable (destroy) after firing once. This normally only has meaning in the context of collection of timers, in which case the timer will be excluded from collection.
+
+To operate these fields, the following methods are implemented:
+
+```
+int Timer::getID() const;                      // Return timer identifier
+void Timer::setID(const int new_id);           // Set timer identifier
+timer_type_t Timer::getType() const;           // Get timer type
+const String& Timer::getAction() const;        // Return timer action
+void Timer::setAction(const String& new_action); // Set timer action
+bool Timer::isArmed() const;                   // Return true if timer is armed
+void Timer::arm();                             // Arm the timer (default)
+void Timer::disarm();                          // Disarm the timer
+bool Timer::isRecurrent() const;               // Return true if timer is recurrent
+void Timer::repeatForever();                   // Make timer repetitive (default)
+void Timer::repeatOnce();                      // Make timer a one-time shot
+bool Timer::isTransient() const;               // Return true if timer is transient (i.e., will be dead after firing)
+void Timer::keep();                            // Keep the timer around (default)
+void Timer::forget();                          // Mark the timer for disposal
+```
+There is no public method to set timer type; normally, timer type should be known by the time of timer construction.
+
+One can also compare abstract timers. Two abstract timers are considered equal when their types, IDs and actions match.
 
 ### Requires
 None.
