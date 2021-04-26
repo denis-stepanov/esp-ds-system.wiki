@@ -9,7 +9,7 @@ This capability add support for timers, used to execute certain actions in futur
 
 Timer actions are specified using a string called "action". When a timer event fires, the library calls a user-defined callback function, which can check the timer "action" property in order to decide which code to execute.
 
-This capability defines an abstract timer interface (`ds::Timer` class); in order to actually use a timer, user has to select one of the four timer implementations listed above. `ds::Timer` class has the following fields implemented:
+This capability defines an abstract timer interface (`ds::Timer` class); in order to actually use a timer, user has to select one of the timer implementations listed below. `ds::Timer` class has the following fields implemented:
 
 <table>
 <tr>
@@ -56,7 +56,7 @@ This capability defines an abstract timer interface (`ds::Timer` class); in orde
 </tr>
 </table>
 
-Timer ID is not required for correct functioning of the library, but it could be useful to store some external identifier (e.g., an order of display on a web page).
+Timer ID is not required for correct functioning of the library, but it could be useful to store some external identifier (e.g., order of display on a web page).
 
 Timer type could be one of the following constants:
 
