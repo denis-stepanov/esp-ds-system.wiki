@@ -1,7 +1,7 @@
 ## DS_CAP_TIMERS — Timer Support
 
 ### Description
-This capability add support for timers, used to execute certain actions in future. The way to define future event is determined by the timer type. Grossly, there are two ways of designating future time: absolute — when system has notion of system time and can be programmed for a future timestamp — and relative — when system does not have notion of time but can be programmed for some point in future using some time counting technique relative to the original time point. The library supports several classes of timers:
+This capability adds support for timers, used to execute certain actions in future. The way to define future event is determined by the timer type. Grossly, there are two ways of designating future time: absolute — when system has notion of system time and can be programmed for a future timestamp — and relative — when system does not have notion of time but can be programmed for some point in future using some time counting technique relative to the original time point. The library supports several classes of timers:
 
 * Absolute timer — fires at a given time in future
 * Solar timer — fires on sun-related event (sunrise or sunset)
