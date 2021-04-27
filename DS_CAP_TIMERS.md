@@ -14,43 +14,36 @@ This capability defines an abstract timer interface (`ds::Timer` class); in orde
 <table>
 <tr>
 <th>Field</th>
-<th>Type</th>
 <th>Description</th>
 <th>Default Value</th>
 </tr>
 <tr>
-<td><code>id</code></td>
-<td><code>int</code></td>
+<td><code>int id</code></td>
 <td>Timer identifier (optional)</td>
 <td><code>-1</code></td>
 </tr>
 <tr>
-<td><code>type</code></td>
-<td><code>ds::timer_type_t</code></td>
+<td><code>ds::timer_type_t type</code></td>
 <td>Timer type</td>
 <td>(none)</td>
 </tr>
 <tr>
-<td><code>action</code></td>
-<td><code>String</code></td>
+<td><code>String action</code></td>
 <td>Timer action</td>
 <td><code>"undefined"</code></td>
 </tr>
 <tr>
-<td><code>armed</code></td>
-<td><code>bool</code></td>
+<td><code>bool armed</code></td>
 <td>True if timer is armed (will fire); false if ignored with no action</td>
 <td><code>true</code></td>
 </tr>
 <tr>
-<td><code>recurrent</code></td>
-<td><code>bool</code></td>
+<td><code>bool recurrent</code></td>
 <td>True if timer should be auto-rearmed after firing; false otherwise</td>
 <td><code>true</code></td>
 </tr>
 <tr>
-<td><code>transient</code></td>
-<td><code>bool</code></td>
+<td><code>bool transient</code></td>
 <td>True if timer should be disposed of after firing</td>
 <td><code>false</code></td>
 </tr>
