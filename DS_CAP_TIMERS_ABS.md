@@ -21,7 +21,7 @@ void TimerAbsolute::setDayOfWeek(const int8_t new_dow);  // Set day of week sett
 
 One can also compare absolute timers among themselves and with a `struct tm` value containing absolute time.
 
-Absolute timer precision is one second, even if time can be specified with much more precision. This is deliberate choice, as most of the user-visible timer actions do not need higher precision. The logic that checks if a timer should be fired is executed at 1 Hz rate (once a second).
+Absolute timer precision is one second, even if the time itself can be specified more precisely. This is deliberate choice, as most of the user-visible timer actions do not need higher precision. The logic that checks if a timer should be fired is executed at 1 Hz rate (once a second).
 
 Day of week is defined as one of `TIMER_DOW_SUNDAY`, `TIMER_DOW_MONDAY`, `TIMER_DOW_TUESDAY`, `TIMER_DOW_WEDNESDAY`, `TIMER_DOW_THURSDAY`, `TIMER_DOW_FRIDAY`, `TIMER_DOW_SATURDAY`. It is not possible to have one timer firing on several designated days; create multiple timers for this. `TIMER_DOW_ANY` is a default and will instruct timer to fire every day.
 
@@ -50,7 +50,7 @@ The following fields are implemented:
 </tr>
 </table>
 
-The list of timers is implemented as a forward list. To add timer to the list, use `std::forward_list` methods, such as `System::timers.push_front(my_timer)`. If you want timers to be called in the order of addition, call `System::timers.reverse()` after filling the list. Note that the list stores pointers to timers which must be globally accessible; it is programmer's responsibility to make sure that the timer objects are either defined statically, or allocated on a heap.
+The list of timers is implemented as a forward list. To add a timer to the list, use `std::forward_list` methods, such as `System::timers.push_front(my_timer)`. If you want timers to be called in the order of addition, call `System::timers.reverse()` after filling the list. Note that the list stores pointers to timers which must be globally accessible; it is programmer's responsibility to make sure that the timer objects are either defined statically, or allocated on a heap.
 
 `System::abs_timers_active` field can be used to temporarily suspend all absolute timers at once.
 
