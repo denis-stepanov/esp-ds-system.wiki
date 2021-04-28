@@ -74,7 +74,7 @@ The following methods are provided:
 ```
 TimerAbsolute* System::getTimerAbsByID(const int id);     // Return absolute timer with a matching ID
 ```
-Note that the library does not enforce ID uniqueness; if you rely on IDs, make sure they are unique. In the case there is more than one timer with a given ID exists, the method will return the first one found. `nullptr` is returned if ID does not exist.
+Note that the library does not enforce ID uniqueness; if you rely on IDs, make sure they are unique. In the case there is more than one timer with a given ID, the method will return the first one found. `nullptr` is returned if ID does not exist.
 
 ### Requires
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
