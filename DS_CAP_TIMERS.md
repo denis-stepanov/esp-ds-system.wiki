@@ -137,10 +137,7 @@ None. See the corresponding timer implementations.
 Note that while this capability per se does not require these calls, the underlying implementations, like [[absolute timer|DS_CAP_TIMERS_ABS]], most likely would need them to work correctly. Check their respective pages for details.
 
 ### Examples
-* [timers_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_abs)
-* [timers_solar](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_solar)
-* [timers_count_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_abs)
-* [timers_count_tick](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_tick)
+None. See the corresponding timer implementations.
 
 ### Bugs
 None.
