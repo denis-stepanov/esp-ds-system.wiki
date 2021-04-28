@@ -130,7 +130,7 @@ void loop() {
 * [timers_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_abs)
 
 ### Bugs
-* The implementation does not take into account system time corrections. For example, if you have a timer scheduled to run in one second from now, and NTP kicks in and advances the time by two seconds, the timer will be silently skipped. Similar problem may happen with daylight saving changes — the timer scheduled between 2 AM and 3 AM may fire twice, or not fire at all. It is thus recommended not to assign daily timers to this time interval.
+* The implementation does not take into account system time corrections. For example, if you have a timer scheduled to run in one second from now, and NTP kicks in and advances the time by two seconds, the timer will be silently skipped. Similar problem may happen with daylight saving changes — a timer scheduled between 2 AM and 3 AM may fire twice, or not fire at all. It is thus recommended not to assign daily timers to this time interval.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
