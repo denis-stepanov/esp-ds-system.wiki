@@ -134,7 +134,7 @@ None. See the corresponding timer implementations.
 </tr>
 <table>
 
-Note that while this capability per se does not these calls, the underlying implementations, like [[absolute timer|DS_CAP_TIMERS_ABS]], would most likely need them to work correctly. Check their respective pages for details.
+Note that while this capability per se does not require these calls, the underlying implementations, like [[absolute timer|DS_CAP_TIMERS_ABS]], most likely would need them to work correctly. Check their respective pages for details.
 
 ### Examples
 * [timers_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_abs)
