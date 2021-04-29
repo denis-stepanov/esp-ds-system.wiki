@@ -21,7 +21,7 @@ void TimerAbsolute::setDayOfWeek(const int8_t new_dow);  // Set day of week sett
 
 One can also compare absolute timers among themselves and with a `struct tm` value containing absolute time.
 
-Absolute timer precision is one second, even if the time itself can be specified more precisely. This is deliberate choice, as most of the user-visible timer actions do not need higher precision. The logic that checks if a timer should be fired is executed at 1 Hz rate (once a second). Note the [[Bugs|#bugs]] below.
+Absolute timer precision is one second, even if the time itself can be specified more precisely. This is deliberate choice, as most of the user-visible timer actions do not need higher precision. The logic that checks if a timer should be fired is executed at 1 Hz rate (once a second). Note the [[Bugs|DS_CAP_TIMERS_ABS#bugs]] below.
 
 Day of week is defined as one of `TIMER_DOW_SUNDAY`, `TIMER_DOW_MONDAY`, `TIMER_DOW_TUESDAY`, `TIMER_DOW_WEDNESDAY`, `TIMER_DOW_THURSDAY`, `TIMER_DOW_FRIDAY`, `TIMER_DOW_SATURDAY`. It is not possible to have one timer firing on several designated days; create multiple timers for this. `TIMER_DOW_ANY` is a default and will instruct timer to fire every day.
 
