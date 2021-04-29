@@ -3,9 +3,9 @@
 ### Description
 This capability adds support for timers, used to execute certain actions in future. The way to define future event is determined by the timer type. Grossly, there are two ways of designating future time: absolute — when system has notion of system time and can be programmed for a future timestamp — and relative — when system does not have notion of time but can be programmed for some point in future using some time counting technique relative to the original time point. The library supports several classes of timers:
 
-* Absolute timer — fires at a given time in future
-* Solar timer — fires on sun-related event (sunrise or sunset)
-* Countdown timer — fires after some time period from now
+* Absolute timer — fires at a given time in future;
+* Solar timer — fires on sun-related event (sunrise or sunset);
+* Countdown timer — fires after some time period from now.
 
 Timer actions are specified using a string called "action". When a timer event fires, the library calls a user-defined callback function, which can check the timer "action" property in order to decide which code to execute.
 
@@ -72,7 +72,7 @@ Timer type could be one of the following constants:
 </tr>
 <tr>
 <td><code>TIMER_COUNTDOWN_ABS</code></td>
-<td>Timer fires at some moment from now, counted via absolute time</td>
+<td>Timer fires at some moment from now, counted via absolute time increment</td>
 </tr>
 <tr>
 <td><code>TIMER_COUNTDOWN_TICK</code></td>
@@ -143,7 +143,7 @@ None. See the corresponding timer implementations.
 None.
 
 ### See Also
-* [[DS_CAP_TIMERS_ABS|DS_CAP_TIMERS_ABS]]
-* [[DS_CAP_TIMERS_SOLAR|DS_CAP_TIMERS_SOLAR]]
-* [[DS_CAP_TIMERS_COUNT_ABS|DS_CAP_TIMERS_COUNT_ABS]]
-* [[DS_CAP_TIMERS_COUNT_TICK|DS_CAP_TIMERS_COUNT_TICK]]
+* [[DS_CAP_TIMERS_ABS]]
+* [[DS_CAP_TIMERS_SOLAR]]
+* [[DS_CAP_TIMERS_COUNT_ABS]]
+* [[DS_CAP_TIMERS_COUNT_TICK]]
