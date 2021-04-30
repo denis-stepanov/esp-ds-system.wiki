@@ -9,7 +9,7 @@ This capability adds support for timers, used to execute certain actions in futu
 
 Timer actions are specified using a string called "action". When a timer event fires, the library calls a user-defined callback function, which can check the timer "action" property in order to decide which code to execute.
 
-This capability defines an abstract timer interface (`ds::Timer` class); in order to actually use a timer, user has to select one of the timer implementations listed below. `ds::Timer` class has the following fields implemented:
+This capability defines an abstract timer interface (`ds::Timer` class); in order to actually use a timer, a programmer has to select one of the timer implementations listed below. `ds::Timer` class has the following fields implemented:
 
 <table>
 <tr>
