@@ -23,7 +23,17 @@ One can also compare absolute timers among themselves and with a `struct tm` val
 
 Absolute timer precision is one second, even if the time itself can be specified more precisely. This is deliberate choice, as most of the user-visible timer actions do not need higher precision. The logic that checks if a timer should be fired is executed at 1 Hz rate (once a second). Note the [[Bugs|DS_CAP_TIMERS_ABS#bugs]] below.
 
-Day of week is defined as one of `TIMER_DOW_SUNDAY`, `TIMER_DOW_MONDAY`, `TIMER_DOW_TUESDAY`, `TIMER_DOW_WEDNESDAY`, `TIMER_DOW_THURSDAY`, `TIMER_DOW_FRIDAY`, `TIMER_DOW_SATURDAY`. It is not possible to have one timer firing on several designated days; create multiple timers for this. `TIMER_DOW_ANY` is a default and will instruct timer to fire every day.
+Day of week is defined as one of `TIMER_DOW_SUNDAY`, `TIMER_DOW_MONDAY`, `TIMER_DOW_TUESDAY`, `TIMER_DOW_WEDNESDAY`, `TIMER_DOW_THURSDAY`, `TIMER_DOW_FRIDAY`, `TIMER_DOW_SATURDAY`. `TIMER_DOW_ANY` is a default and will instruct timer to fire every day. It is possible to designate several days as follows:
+
+```
+TIMER_DOW_SATURDAY | TIMER_DOW_SUNDAY
+```
+
+or to exclude a particular day:
+
+```
+TIMER_DOW_ANY & ~TIMER_DOW_SUNDAY
+```
 
 The following fields are implemented:
 
