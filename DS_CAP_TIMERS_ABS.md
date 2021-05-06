@@ -15,8 +15,10 @@ uint8_t TimerAbsolute::getMinute() const;                // Return minute settin
 void TimerAbsolute::setMinute(const uint8_t new_minute); // Set minute setting
 uint8_t TimerAbsolute::getSecond() const;                // Return second setting
 void TimerAbsolute::setSecond(const uint8_t new_second); // Set second setting
-int8_t TimerAbsolute::getDayOfWeek() const;              // Get day of week setting
-void TimerAbsolute::setDayOfWeek(const int8_t new_dow);  // Set day of week setting
+uint8_t TimerAbsolute::getDayOfWeek() const;             // Get day of week setting
+void TimerAbsolute::setDayOfWeek(const uint8_t new_dow); // Set day of week setting
+void enableDayOfWeek(const uint8_t new_dow); // Enable some day(s) of week
+void disableDayOfWeek(const uint8_t new_dow); // Disable some day(s) of week
 ```
 
 One can also compare absolute timers among themselves and with a `struct tm` value containing absolute time.
@@ -34,6 +36,8 @@ or to exclude a particular day:
 ```
 TIMER_DOW_ANY & ~TIMER_DOW_SUNDAY
 ```
+
+`TIMER_DOW_NONE` will clear all days, effectively disabling the timer. `TIMER_DOW_INVALID` may be set if invalid configuration is passed to the constructor. Such timer will be ignored when processing.
 
 The following fields are implemented:
 
@@ -92,7 +96,7 @@ Note that the library does not enforce ID uniqueness; if you rely on IDs, make s
 
 ### Cooperates With
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, timer firing event will be logged;
-* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, absolute timers will be offered as option;
+* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, absolute timers will be offered as an option;
 
 ### Conflicts With
 None.
