@@ -84,7 +84,7 @@ Timer type could be one of the following constants:
 </tr>
 </table>
 
-Timers are declared invalid if incorrect or contradictory information is passed to a timer constructor. Invalid timers are ignored during processing.
+Timers are declared invalid if incorrect or contradictory information is passed to a timer constructor. Invalid timers are ignored during processing and may be suppressed if they are found inside a timer collection.
 
 Marking timer as transient will render it unusable (destroy) after firing once. This normally only has meaning in the context of collection of timers, in which case the timer will be excluded from collection.
 
