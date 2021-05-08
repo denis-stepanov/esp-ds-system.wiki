@@ -6,9 +6,10 @@ This capability adds support for absolute timers; that is, timers that fire at a
 The following methods, complementary to [[generic timer methods|DS_CAP_TIMERS]], are available:
 
 ```
-TimerAbsolute::TimerAbsolute(const String action = "undefined", const uint8_t hour = 0, const uint8_t minute = 0,
-  const uint8_t second = 0, const timer_dow_t dow = TIMER_DOW_ANY, const bool armed = true,
-  const bool recurrent = true, const bool transient = false, const int id = -1);  // Constructor
+TimerAbsolute::TimerAbsolute(const String action = "undefined", const uint8_t hour = 0,
+  const uint8_t minute = 0, const uint8_t second = 0, const timer_dow_t dow = TIMER_DOW_ANY,
+  const bool armed = true, const bool recurrent = true, const bool transient = false,
+  const int id = -1);  // Constructor
 uint8_t TimerAbsolute::getHour() const;                  // Return hour setting
 void TimerAbsolute::setHour(const uint8_t new_hour);     // Set hour setting
 uint8_t TimerAbsolute::getMinute() const;                // Return minute setting
