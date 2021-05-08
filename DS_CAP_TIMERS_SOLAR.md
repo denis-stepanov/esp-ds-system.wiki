@@ -1,0 +1,108 @@
+## DS_CAP_TIMERS_SOLAR — Support for Timer on Solar Events
+
+### Description
+This capability adds support for timers based on solar events — sunrise or sunset. Because timing of these events changes every day, it is not easy to make a timer event for them. This type of timer offers [[standard timer interface|DS_CAP_TIMERS]] for such events.
+
+The timer is implemented as a variant of an [[absolute timer|DS_CAP_TIMERS_ABS]], hence, it requires that a a [[notion of time|DS_CAP_SYS_TIME]] is enabled in controller.
+
+The following methods, complementary to the [[generic timer methods|DS_CAP_TIMERS]], are available:
+
+```
+TimerSolar::TimerSolar(const String action = "undefined", const timer_type_t type = TIMER_SUNRISE,
+  const int8_t offset = 0, const uint8_t dow = TIMER_DOW_ANY, const bool armed = true,
+  const bool recurrent = true, const bool transient = false, const int id = -1);  // Constructor
+int8_t getOffset() const;                  // Return offset in minutes from event
+void setOffset(const int8_t /* offset */); // Set offset in minutes from event
+void adjust();                             // Recalculate alignment to solar times
+
+```
+
+One can also compare solar timers among themselves and with a `struct tm` value containing absolute time.
+
+Timer `type` can be one of `TIMER_SUNRISE` (default) or `TIMER_SUNSET`. `offset` defines optional offset in minutes within one hour from the solar event (e.g., "sunset minus 5 minutes"). Methods `getOffset()` and `setOffset()` allow changing the offset at run-time. If timer is modified at run-time, a function `adjust()` should be called. It should also be called if system time jumps significantly (e.g., another date is set, which will affect effective times of solar events). The library will automatically recalculate solar events every night at 3:30 am, or as soon as 24 hours from the previous calculation have elapsed.
+
+The rest of the timer methods is the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
+
+Solar event time calculation is assured by an external library, [Dusk2Dawn](https://github.com/dmkishi/Dusk2Dawn). This is a mathematical calculation based on controller's geographical location; no external database is consulted. Accuracy of calculation is pretty decent and differs from an actual sunrise or sunset by no more than few minutes. In order to enable calculation, the following information must be provided in `MySystem.h`:
+
+```
+#define DS_TIMEZONE TZ_Etc_UTC            // Controller timezone
+#define DS_LATITUDE 48.85863              // Controller latitude
+#define DS_LONGITUDE 2.29443              // Controller longitude
+```
+If these are not defined, the library will issue a warning and default timezone to UTC and geographical location to Paris (which is never a correct combination). You can obtain your coordinates from any navigation software, such as [Google Maps](https://maps.google.com).
+
+Since the solar timer is also an absolute timer, its registration and processing is made in the same way; consult the [[absolute timer|DS_CAP_TIMERS_ABS]] page for more details.
+
+When solar timer capability is enabled, the following additional `ds::System` methods are made available:
+
+```
+uint16_t System::getSunrise();       // Return sunrise time (in minutes from midnight)
+uint16_t System::getSunset();        // Return sunset time (in minutes from midnight)
+```
+
+### Requires
+* [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
+* [[DS_CAP_TIMERS_ABS|DS_CAP_TIMERS_ABS]]
+* [[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]]
+* [Dusk2Dawn](https://github.com/dmkishi/Dusk2Dawn) — solar event computation
+
+### Cooperates With
+* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, timer firing event, as well as time recalculation event, will be logged;
+* [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, timer firing event will be logged;
+* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, solar timers will be offered as an option;
+
+### Conflicts With
+None.
+
+### Usage
+```
+#include "MySystem.h"
+
+using namespace ds;
+
+// Timer handler
+void myTimerHandler(const TimerAbsolute* timer) {
+  if (timer->getAction() == "lamp on") {
+
+    // Turn the lamp on here ...
+  }
+}
+void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+
+void setup() {
+
+  // Turn on the lamp every day five minutes before sunset
+  auto timer_sunset = new TimerSolar("lamp on", TIMER_SUNSET, -5);
+  if (timer_sunset)
+    System::timers.push_front(timer_sunset);  
+}
+
+void loop() {
+  System::update();
+}
+```
+
+### Mandatory Calls
+<table>
+<tr>
+<td><code>System::begin()</code></td>
+<td>Not required</td>
+</tr>
+<tr>
+<td><code>System::update()</code></td>
+<td>Required</td>
+</tr>
+<table>
+
+### Examples
+* [timers_solar](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_solar)
+
+### Bugs
+* In absence of provided geographical and time zone information, the defaults represent no valid combination (Paris is never in UTC);
+* Timer calculation might not work properly if solar event is happening shortly past midnight. Since it is something unlikely in real life, no specific fix is currently planned.
+
+### See Also
+* [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
+* [[DS_CAP_TIMERS_ABS|DS_CAP_TIMERS_ABS]]
+* [[DS_CAP_TIMERS_COUNT_ABS|DS_CAP_TIMERS_COUNT_ABS]]
