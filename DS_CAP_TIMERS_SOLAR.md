@@ -32,7 +32,7 @@ Solar event time calculation is assured by an external library, [Dusk2Dawn](http
 ```
 If these are not defined, the library will issue a warning and default timezone to UTC and geographical location to Paris (which is never a correct combination). You can obtain your coordinates from any navigation software, such as [Google Maps](https://maps.google.com).
 
-Since the solar timer is also an absolute timer, its registration and processing is made in the same way; consult the [[absolute timer|DS_CAP_TIMERS_ABS]] page for more details.
+Since a solar timer is also an absolute timer, its registration and processing is made in the same way; consult the [[absolute timer|DS_CAP_TIMERS_ABS]] page for more details.
 
 When solar timer capability is enabled, the following additional `ds::System` methods are made available:
 
@@ -50,7 +50,7 @@ uint16_t System::getSunset();        // Return sunset time (in minutes from midn
 ### Cooperates With
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, timer firing event, as well as time recalculation event, will be logged;
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, timer firing event will be logged;
-* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, solar timers will be offered as an option;
+* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, solar timers will be offered as an option.
 
 ### Conflicts With
 None.
