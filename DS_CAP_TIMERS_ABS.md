@@ -1,4 +1,4 @@
-## DS_CAP_TIMERS_ABS — Absolute timer support
+## DS_CAP_TIMERS_ABS — Absolute Timer Support
 
 ### Description
 This capability adds support for absolute timers; that is, timers that fire at a given time. For this to work, the controller should have enabled a [[notion of time|DS_CAP_SYS_TIME]].
