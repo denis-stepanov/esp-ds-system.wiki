@@ -32,7 +32,7 @@ Solar event time calculation is assured by an external library, [Dusk2Dawn](http
 ```
 If these are not defined, the library will issue a warning and default time zone to UTC and geographical location to Greenwich. You can obtain your coordinates from any navigation software, such as [Google Maps](https://maps.google.com). For details of time zone definition refer to [[time capability|DS_CAP_SYS_TIME]].
 
-Even though time resolution of an absolute timer is one second, time resolution of a solar timer is one minute. This is linked to a relatively low accuracy needed in defining of solar events. The `getSecond()` field of a solar timer would typically return `0`.
+Even though time resolution of an absolute timer is one second, time resolution of a solar timer is one minute. This is linked to a relatively low accuracy needed in defining of solar events. The `getSecond()` method of a solar timer would typically return `0`.
 
 Since a solar timer is also an absolute timer, its registration and processing is made in the same way; consult the [[absolute timer|DS_CAP_TIMERS_ABS]] page for more details.
 
