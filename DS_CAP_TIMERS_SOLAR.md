@@ -26,11 +26,11 @@ The rest of the timer methods is the same as for an [[absolute timer|DS_CAP_TIME
 Solar event time calculation is assured by an external library, [Dusk2Dawn](https://github.com/dmkishi/Dusk2Dawn). This is a mathematical calculation based on controller's geographical location; no external database is consulted. Accuracy of calculation is pretty decent and differs from an actual sunrise or sunset by no more than few minutes. In order to enable calculation, the following information must be provided in `MySystem.h`:
 
 ```
-#define DS_TIMEZONE TZ_Etc_UTC            // Controller timezone
-#define DS_LATITUDE 48.85863              // Controller latitude
-#define DS_LONGITUDE 2.29443              // Controller longitude
+#define DS_TIMEZONE TZ_Europe_Paris       // Controller timezone
+#define DS_LATITUDE 48.85863              // Controller latitude (in decimal notation)
+#define DS_LONGITUDE 2.29443              // Controller longitude (in decimal notation)
 ```
-If these are not defined, the library will issue a warning and default timezone to UTC and geographical location to Paris (which is never a correct combination). You can obtain your coordinates from any navigation software, such as [Google Maps](https://maps.google.com).
+If these are not defined, the library will issue a warning and default timezone to UTC and geographical location to Greenwich. You can obtain your coordinates from any navigation software, such as [Google Maps](https://maps.google.com).
 
 Since a solar timer is also an absolute timer, its registration and processing is made in the same way; consult the [[absolute timer|DS_CAP_TIMERS_ABS]] page for more details.
 
@@ -99,7 +99,6 @@ void loop() {
 * [timers_solar](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_solar)
 
 ### Bugs
-* In absence of provided geographical and time zone information, the defaults represent no valid combination (Paris is never in UTC);
 * Timer calculation might not work properly if solar event is happening shortly past midnight. Since it is something unlikely in real life, no specific fix is currently planned.
 
 ### See Also
