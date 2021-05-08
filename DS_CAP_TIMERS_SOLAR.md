@@ -75,9 +75,7 @@ void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install
 void setup() {
 
   // Turn on the lamp every day five minutes before sunset
-  auto timer_sunset = new TimerSolar("lamp on", TIMER_SUNSET, -5);
-  if (timer_sunset)
-    System::timers.push_front(timer_sunset);  
+  System::timers.push_front(new TimerSolar("lamp on", TIMER_SUNSET, -5));  
 }
 
 void loop() {
