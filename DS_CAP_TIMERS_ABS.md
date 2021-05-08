@@ -120,9 +120,7 @@ void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install
 void setup() {
   
   // Turn on the lamp at 18:15 every day
-  auto my_timer = new TimerAbsolute("lamp on", 18, 15);
-  if (my_timer)
-    System::timers.push_front(my_timer);
+  System::timers.push_front(new TimerAbsolute("lamp on", 18, 15));
 }
 
 void loop() {
