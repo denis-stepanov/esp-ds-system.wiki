@@ -11,9 +11,9 @@ The following methods, complementary to the [[generic timer methods|DS_CAP_TIMER
 TimerSolar::TimerSolar(const String action = "undefined", const timer_type_t type = TIMER_SUNRISE,
   const int8_t offset = 0, const uint8_t dow = TIMER_DOW_ANY, const bool armed = true,
   const bool recurrent = true, const bool transient = false, const int id = -1);  // Constructor
-int8_t getOffset() const;                  // Return offset in minutes from event
-void setOffset(const int8_t /* offset */); // Set offset in minutes from event
-void adjust();                             // Recalculate alignment to solar times
+int8_t TimerSolar::getOffset() const;                  // Return offset in minutes from event
+void TimerSolar::setOffset(const int8_t offset );      // Set offset in minutes from event
+void TimerSolar::adjust();                             // Recalculate alignment to solar times
 
 ```
 
