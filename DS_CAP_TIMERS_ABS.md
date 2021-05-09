@@ -9,17 +9,17 @@ The following methods, complementary to [[generic timer methods|DS_CAP_TIMERS]],
 TimerAbsolute::TimerAbsolute(const String action = "undefined", const uint8_t hour = 0,
   const uint8_t minute = 0, const uint8_t second = 0, const timer_dow_t dow = TIMER_DOW_ANY,
   const bool armed = true, const bool recurrent = true, const bool transient = false,
-  const int id = -1);  // Constructor
-uint8_t TimerAbsolute::getHour() const;                  // Return hour setting
-void TimerAbsolute::setHour(const uint8_t new_hour);     // Set hour setting
-uint8_t TimerAbsolute::getMinute() const;                // Return minute setting
-void TimerAbsolute::setMinute(const uint8_t new_minute); // Set minute setting
-uint8_t TimerAbsolute::getSecond() const;                // Return second setting
-void TimerAbsolute::setSecond(const uint8_t new_second); // Set second setting
-uint8_t TimerAbsolute::getDayOfWeek() const;             // Get day of week setting
-void TimerAbsolute::setDayOfWeek(const uint8_t new_dow); // Set day of week setting
-void enableDayOfWeek(const uint8_t new_dow); // Enable some day(s) of week
-void disableDayOfWeek(const uint8_t new_dow); // Disable some day(s) of week
+  const int id = -1);                                        // Constructor
+uint8_t TimerAbsolute::getHour() const;                      // Return hour setting
+void TimerAbsolute::setHour(const uint8_t new_hour);         // Set hour setting
+uint8_t TimerAbsolute::getMinute() const;                    // Return minute setting
+void TimerAbsolute::setMinute(const uint8_t new_minute);     // Set minute setting
+uint8_t TimerAbsolute::getSecond() const;                    // Return second setting
+void TimerAbsolute::setSecond(const uint8_t new_second);     // Set second setting
+uint8_t TimerAbsolute::getDayOfWeek() const;                 // Get day of week setting
+void TimerAbsolute::setDayOfWeek(const uint8_t new_dow);     // Set day of week setting
+void TimerAbsolute::enableDayOfWeek(const uint8_t new_dow);  // Enable some day(s) of week
+void TimerAbsolute::disableDayOfWeek(const uint8_t new_dow); // Disable some day(s) of week
 ```
 
 One can also compare absolute timers among themselves and with a `struct tm` value containing absolute time.
