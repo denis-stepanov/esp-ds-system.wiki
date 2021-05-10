@@ -97,6 +97,7 @@ Note that the library does not enforce ID uniqueness; if you rely on IDs, make s
 
 ### Cooperates With
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, timer firing event will be logged;
+* [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, timer firing event will be logged;
 * [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, absolute timers will be offered as an option;
 
 ### Conflicts With
