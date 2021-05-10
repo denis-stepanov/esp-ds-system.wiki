@@ -18,13 +18,13 @@ void TimerCountdownAbs::update(const time_t from_time = 0); // Process timer. 0 
 
 One can also compare countdown absolute timers among themselves and with a `struct tm` value containing absolute time.
 
-Methods `getInterval()` and `setInterval()` allow setting timer period. Even though the methods accept fractions of seconds, the accuracy of the underlying absolute timer is one second; consequently, timer period could only be a multiple of a second. It cannot exceed 86400 seconds (one day). It can be indirectly extend it up to seven days by manipulating the day of week `dow` field. 
+Methods `getInterval()` and `setInterval()` allow setting timer period. Even though the methods accept fractions of seconds, the accuracy of the underlying absolute timer is one second; consequently, timer period could only be a multiple of a second. It cannot exceed 86400 seconds (one day). It can be indirectly extended up to seven days by manipulating the day of week `dow` field. 
 
 Because this timer is aware of absolute time, it is possible to set its firing `offset`, expressed in seconds from midnight. For example, a timer firing every minute could be set to fire with offset of 30 seconds (that is, at `00:00:30`, `00:01:30`, ...). Offset should be lesser than the timer period; otherwise it will not be taken into account.
 
 For the timer to work correctly (i.e., count down), its `update()` method should be called at least once per second. If the timer is registered with the `System::timers` list and marked active, this will happen automatically. An optional parameter specifies the countdown time base in Unix seconds; by default, current time is assumed. The function is capable of recovering (resyncing) timer from time skews.
 
-The rest of the timer methods is the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
+The rest of the timer methods are the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
 
 Since a countdown absolute timer is an absolute timer, its registration and processing is made in the same way; consult the [[absolute timer|DS_CAP_TIMERS_ABS]] page for more details.
 
