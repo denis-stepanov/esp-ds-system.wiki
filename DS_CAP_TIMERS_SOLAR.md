@@ -21,7 +21,7 @@ One can also compare solar timers among themselves and with a `struct tm` value 
 
 Timer `type` can be one of `TIMER_SUNRISE` (default) or `TIMER_SUNSET`. `offset` defines optional offset in minutes within one hour from the solar event (e.g., "5 minutes before sunset"). Methods `getOffset()` and `setOffset()` allow changing the offset at run-time. If timer is modified at run-time, a function `adjust()` should be called. It should also be called if system time jumps significantly (e.g., another date is set, which will affect effective times of solar events). The library will automatically recalculate solar events every night at 3:30 am, or as soon as 24 hours from the previous calculation have elapsed.
 
-The rest of the timer methods is the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
+The rest of the timer methods are the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
 
 Solar event time calculation is assured by an external library, [Dusk2Dawn](https://github.com/dmkishi/Dusk2Dawn). This is a mathematical calculation based on controller's geographical location; no external database is consulted. Accuracy of calculation is pretty decent and differs from an actual sunrise or sunset by no more than few minutes. In order to enable calculation, the following information must be provided in `MySystem.h`:
 
