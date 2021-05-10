@@ -6,21 +6,23 @@ This capability adds support for countdown timers, that is, timers firing period
 The following methods, complementary to the [[generic timer methods|DS_CAP_TIMERS]], are available:
 
 ```
-TimerCountdownAbs::TimerCountdownAbs(const String action = "undefined", const float interval = 1, const uint32_t offset = 0,
-  const uint8_t dow = TIMER_DOW_ANY, const bool armed = true, const bool recurrent = true,
-  const bool transient = false, const int id = -1);              // Constructor
-float TimerCountdownAbs::getInterval() const;                    // Return timer interval (s)
-void TimerCountdownAbs::setInterval(const float interval);       // Set timer interval (s)
-uint32_t TimerCountdownAbs::getOffset() const;                   // Return timer offset in seconds from midnight
-void TimerCountdownAbs::setOffset(const uint32_t offset);        // Set timer offset in seconds from midnight
-void TimerCountdownAbs::update(const time_t from_time = 0);      // Prepare timer for firing. 0 means from current time
+TimerCountdownAbs::TimerCountdownAbs(const String action = "undefined", const float interval = 1,
+  const uint32_t offset = 0, const uint8_t dow = TIMER_DOW_ANY, const bool armed = true,
+  const bool recurrent = true, const bool transient = false, const int id = -1);   // Constructor
+float TimerCountdownAbs::getInterval() const;               // Return timer interval (s)
+void TimerCountdownAbs::setInterval(const float interval);  // Set timer interval (s)
+uint32_t TimerCountdownAbs::getOffset() const;              // Return timer offset in seconds from midnight
+void TimerCountdownAbs::setOffset(const uint32_t offset);   // Set timer offset in seconds from midnight
+void TimerCountdownAbs::update(const time_t from_time = 0); // Prepare timer for firing. 0 means from current time
 ```
 
 One can also compare countdown absolute timers among themselves and with a `struct tm` value containing absolute time.
 
-Methods `getInterval()` and `setInterval()` allow setting timer period. Even though the methods accept fractions of seconds, the accuracy of the underlying absolute timer is one second; consequently, timer period could only be a multiple of a second. Because this timer is aware of absolute time, it is possible to set its firing `offset` in seconds from midnight. For example, a timer firing every minute could be set to fire with offset of 30 seconds (that is, at `00:00:30`, `00:01:30`, ...). Offset should be lesser than the timer period; otherwise it will be normalized (TBC).
+Methods `getInterval()` and `setInterval()` allow setting timer period. Even though the methods accept fractions of seconds, the accuracy of the underlying absolute timer is one second; consequently, timer period could only be a multiple of a second. It cannot exceed 86400 seconds (one day). You can indirectly extend it up to 7 days by manipulating the day of week `dow` field. 
 
-If timer was modified using one of the setter methods, `update()` method should be called, which will reschedule timer to fire according to the new configuration. (FIXME parameter)
+Because this timer is aware of absolute time, it is possible to set its firing `offset`, expressed in seconds from midnight. For example, a timer firing every minute could be set to fire with offset of 30 seconds (that is, at `00:00:30`, `00:01:30`, ...). Offset should be lesser than the timer period; otherwise it will not be taken into account.
+
+For the timer to work correctly (i.e., count down), its `update()` method should be called at least once per second. If the timer is registered with the `System::timers` list and marked as active, this will happen automatically. An optional parameter specifies the countdown time base, in Unix seconds; by default, current time is assumed. The function is capable to recover (resync) timer from time skews.
 
 The rest of the timer methods is the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
 
@@ -81,7 +83,7 @@ void loop() {
 * [timers_count_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_abs)
 
 ### Bugs
-* Because this timer relies on absolute time, it may experience jumps if system clock is skewed. If you need guaranteed period of execution, use [[countdown ticker timer||DS_CAP_TIMERS_TICK]].
+* Because this timer relies on absolute time, it may experience gaps or jumps if system clock is skewed. If you need guaranteed period of execution, use [[countdown ticker timer||DS_CAP_TIMERS_TICK]].
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
