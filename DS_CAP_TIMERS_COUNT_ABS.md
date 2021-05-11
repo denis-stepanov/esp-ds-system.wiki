@@ -22,7 +22,7 @@ Methods `getInterval()` and `setInterval()` allow setting timer period. Even tho
 
 Because this timer is aware of absolute time, it is possible to set its firing `offset`, expressed in seconds from midnight. For example, a timer firing every minute could be set to fire with offset of 30 seconds (that is, at `00:00:30`, `00:01:30`, ...). Offset should be lesser than the timer period; otherwise it will not be taken into account.
 
-For the timer to work correctly (i.e., count down), its `update()` method should be called at least once per second. If the timer is registered with the `System::timers` list and marked active, this will happen automatically. An optional parameter specifies the countdown time base in Unix seconds; by default, current time is assumed. The function is capable of recovering (resyncing) timer from time skews.
+For the timer to work correctly (i.e., count down), its `update()` method should be called at least once per second. If the timer is registered with the `System::timers` list and marked active, this will happen automatically. An optional parameter specifies the countdown time base in Unix seconds; by default, current time is assumed. The function is capable of recovering (resyncing) timer from time skews; however, periodicity is not guaranteed in this case (see [Bugs](DS_CAP_TIMERS_COUNT_ABS#Bugs)).
 
 The rest of the timer methods are the same as for an [[absolute timer|DS_CAP_TIMERS_ABS]].
 
@@ -83,10 +83,10 @@ void loop() {
 * [timers_count_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_abs)
 
 ### Bugs
-* Because this timer relies on absolute time, it may experience gaps or jumps if system clock is skewed. In particular, changes from / to summer / winter time could have some impact. If you need guaranteed period of execution, use [[countdown ticker timer||DS_CAP_TIMERS_TICK]].
+* Because this timer relies on absolute time, it may experience gaps or jumps if system clock is skewed. In particular, changes from / to summer / winter time could have some impact. If you need guaranteed period of execution, use [[countdown ticker timer||DS_CAP_TIMERS_COUNT_TICK]].
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
 * [[DS_CAP_TIMERS_ABS|DS_CAP_TIMERS_ABS]]
 * [[DS_CAP_TIMERS_SOLAR|DS_CAP_TIMERS_SOLAR]]
-* [[DS_CAP_TIMERS_TICK|DS_CAP_TIMERS_TICK]]
+* [[DS_CAP_TIMERS_COUNT_TICK|DS_CAP_TIMERS_COUNT_TICK]]
