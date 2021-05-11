@@ -15,7 +15,7 @@ void TimerCountdownTick::setInterval(const float interval);  // Set timer interv
 
 One can also compare countdown countdown ticker timers among themselves.
 
-Methods `getInterval()` and `setInterval()` allow setting timer period in seconds. Fractions of seconds are permitted. The rest of the timer methods are the same as for a [[generic timer|DS_CAP_TIMERS]].
+Methods `getInterval()` and `setInterval()` allow setting timer period in seconds. Fractions of a second are permitted. The rest of the timer methods are the same as for a [[generic timer|DS_CAP_TIMERS]].
 
 The field `callback` defines a handler function to be called when the timer fires. Unlike for countdown absolute timers, here the handler is specified per timer instance, so it is not strictly necessary to define `action`, unless the handler is reused for several different timers. The handler will be executed in the `loop()` context (however, see [Bugs](DS_CAP_TIMERS_COUNT_TICKER#Bugs)).
 
