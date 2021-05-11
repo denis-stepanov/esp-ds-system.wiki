@@ -23,8 +23,7 @@ The field `callback` defines a handler function to be called when the timer fire
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
 
 ### Cooperates With
-* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, timer firing event will be logged;
-* [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, timer firing event will be logged.
+None.
 
 ### Conflicts With
 None.
@@ -76,7 +75,8 @@ void loop() {
 * [timers_count_tick](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_tick)
 
 ### Bugs
-* Ticker documentation warns against doing lengthy or blocking operations in the handler.
+* Ticker documentation warns against doing lengthy or blocking operations in the handler;
+* In principle, timer firing should be logged in syslog. However, doing so would require wrapping a user-provided timer handler into a `ds::System`-provided one.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
