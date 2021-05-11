@@ -83,7 +83,7 @@ void loop() {
 * [timers_count_abs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_abs)
 
 ### Bugs
-* Because this timer relies on absolute time, it may experience gaps or jumps if system clock is skewed. In particular, changes from / to summer / winter time could have some impact. If you need guaranteed period of execution, use [[countdown ticker timer||DS_CAP_TIMERS_COUNT_TICK]].
+* Because this timer relies on absolute time, it may experience gaps or jumps if system clock is skewed. In particular, changes from / to summer / winter time could have some impact. If you need guaranteed period of execution, use [[countdown ticker timer|DS_CAP_TIMERS_COUNT_TICK]].
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
