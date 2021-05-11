@@ -17,7 +17,7 @@ One can also compare countdown countdown ticker timers among themselves.
 
 Methods `getInterval()` and `setInterval()` allow setting timer period in seconds. Fractions of seconds are permitted. The rest of the timer methods are the same as for a [[generic timer|DS_CAP_TIMERS]].
 
-The field `callback` defines a handler function to be called when the timer fires. Unlike for countdown absolute timers, here the handler is specified per timer instance, so it is not strictly necessary to define `action`, unless the handler is reused for several different timers. 
+The field `callback` defines a handler function to be called when the timer fires. Unlike for countdown absolute timers, here the handler is specified per timer instance, so it is not strictly necessary to define `action`, unless the handler is reused for several different timers. The handler will be executed in the `loop()` context (however, see [Bugs](DS_CAP_TIMERS_COUNT_TICKER#Bugs)).
 
 ### Requires
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
@@ -76,7 +76,7 @@ void loop() {
 * [timers_count_tick](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/timers_count_tick)
 
 ### Bugs
-None.
+* Ticker documentation warns against doing lengthy or blocking operations in the handler.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
