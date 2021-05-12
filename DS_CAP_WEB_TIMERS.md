@@ -7,7 +7,7 @@ The configuration page is served using `/timers` path. The figure below shows ti
 
 ![Web Timers](https://github.com/denis-stepanov/esp-ds-system/blob/master/doc/images/web-timers.jpg)
 
-Timers can be turned off at once with a global switch; each timer can be also turned off individually. For each timer one or more days of week could be selected. Deselecting all days of week effectively disables the timer.
+Timers can be turned off at once with a global switch; each timer can be also turned off individually. For each timer one or more days of week could be selected. Deselecting all days of week effectively disables the timer. Because user-configured timers usually concern relatively slow events, timer accuracy made available for configuration is one minute.
 
 Supported fields:
 
@@ -32,7 +32,7 @@ Because of supported timer types, in addition to regular macros, programmer is r
 
 If [[file system|DS_CAP_SYS_FS]] is enabled, timers' configuration is automatically saved on flash, so they survive cold restarts. File name is `/ds/timers1.cfg`, where `1` represents the current file format version.
 
-Timer configuration page relies on a consequent piece of JavaScript coding (see [[Bugs|DS_CAP_WEB_TIMERS#Bugs]] below). To decrease memory consumption when serving such a page, the JavaScript is provided in compressed form. The compressor used is [JavaScript Minifier](https://javascript-minifier.com). If you need to change the code for some reason, do not edit the compressed code, but rather turn to the master copy contained in [timers.html](https://github.com/denis-stepanov/esp-ds-system/blob/master/src-js/timers.html) and regenerate the code. A script [js2cpp.py] should be used to compress the JavaScript code, to be run as follows:
+Timer configuration page relies on a consequent piece of JavaScript coding (see [[Bugs|DS_CAP_WEB_TIMERS#Bugs]] below). To decrease memory consumption when serving such a page, the JavaScript is provided in compressed form. The compressor used is [JavaScript Minifier](https://javascript-minifier.com). If you need to change the code for some reason, do not edit the compressed code, but rather turn to the master copy contained in [timers.html](https://github.com/denis-stepanov/esp-ds-system/blob/master/src-js/timers.html) and regenerate the code. A script [js2cpp.py](https://github.com/denis-stepanov/esp-ds-system/blob/master/src-js/js2cpp.py) should be used to compress the JavaScript code, to be run as follows:
 
 ```
 $ ./js2cpp.py timers.html
@@ -96,8 +96,8 @@ void loop() {
 * [web_timers](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/web_timers)
 
 ### Bugs
-* Because the timer configuration page includes a large piece of JavaScript code, its size is significantly larger (typically around 4 kB) than what's provided by default by the [[web server capability|DS_CAP_WEBSERVER]] (2 kB). This is not an issue per se unless you are short of memory for sketch-specific reasons. The alternative would be to serve JavaScript portion from flash disk, but this would complicate controller programming and introduce hard dependency on file system;
-* The configuration page resets all timers on "save", even if their configuration has not changed. This means ongoing timer actions could experience jumps when configuration is updated;
+* Because the timer configuration page includes a large piece of a JavaScript code, its size is significantly larger (typically around 4 kiB) than what's provided by default by the [[web server capability|DS_CAP_WEBSERVER#Description]] (2 kiB). This is not an issue per se unless you are short on memory for sketch-specific reasons. The alternative would be to serve the JavaScript portion from flash drive, but this would complicate controller programming and introduce hard dependency on file system;
+* The configuration page resets all timers on "save", even if their configuration has not changed. This means that ongoing timer actions could experience jumps when configuration is updated;
 * It is possible to use Unicode icons in actions, but due to mixed JavaScript / C++ environment one needs to be careful when passing them around. In actions they should passed as escaped UTF-16 to reach JavaScript layer correctly, whereas in the handler they should be compared as UTF-8 strings. See [[Examples|DS_CAP_WEB_TIMERS#Examples]] for details.
 
 ### See Also
