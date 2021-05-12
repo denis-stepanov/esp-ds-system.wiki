@@ -1,0 +1,70 @@
+## DS_CAP_WEB_TIMERS — Absolute Timer Configuration at Run-time
+
+### Description
+This capability adds support for [[timers|DS_CAP_TIMERS]] that can be configured by user via provided web interface. Supported [[timer types|DS_CAP_TIMERS#Description]] are all based on absolute time, hence, [[notion of time|DS_CAP_SYS_TIME]] is required on controller. They include: [[absolute timers|DS_CAP_TIMERS_ABS]] (fire at specific time of a day), [[solar timers|DS_CAP_TIMERS_SOLAR]] (fire at sunrise or sunset), and [[countdown timers|DS_CAP_TIMERS_COUNT_ABS]] (fire periodically).
+
+The figure below shows timers of each type offered for configuration.
+
+![Web Timers](https://github.com/denis-stepanov/esp-ds-system/blob/master/doc/images/web-timers.jpg)
+
+Timers can be turned off at once with a global switch; each timer can be also turned off individually. For each timer one or more days of week could be selected. Deselecting all days of week effectively disables the timer.
+
+Supported actions ("execute ...") must be pre-configured by programmer, and the installed timer handler must recognize these actions. See the corresponding timer types for details. It is possible to use Unicode icons in actions, but due to mixed JavaScript / C++ environment one needs to be careful when passing them around. In actions they should passed as escaped UTF-16 to reach JavaScript layer correctly, whereas in the handler they should be compared as UTF-8 strings. See [[examples|DS_CAP_WEB_TIMERS#Examples]] below for details.
+
+Because of supported timer types, in addition to regular macros, programmer is required to specify additional information in `MySystem.h`: [[time zone|DS_CAP_SYS_TIME#Description]] for absolute timers and [[geographical location|DS_CAP_TIMERS_SOLAR#Description]] for solar timers.
+
+If [[file system|DS_CAP_SYS_FS]] is enabled, timer configuration is automatically saved on flash, so they survive cold restarts. File name is FIXME.
+
+Supported fields:
+
+<table>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default Value</th>
+</tr>
+<tr>
+<td><code>std::forward_list<String> System::timer_actions</code></td>
+<td>List of supported timer actions</td>
+<td>(empty)</td>
+</tr>
+</table>
+
+### Requires
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — web server to serve the configuration page
+* [[DS_CAP_TIMERS_ABS|DS_CAP_TIMERS_ABS]] — absolute timer support
+* [[DS_CAP_TIMERS_SOLAR|DS_CAP_TIMERS_SOLAR]] — solar timer support
+* [[DS_CAP_TIMERS_COUNT_ABS|DS_CAP_TIMERS_COUNT_ABS]] — countdown absolute timer support
+
+### Cooperates With
+FIXME
+
+### Conflicts With
+None.
+
+### Usage
+FIXME
+
+### Mandatory Calls
+<table>
+<tr>
+<td><code>System::begin()</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>System::update()</code></td>
+<td>Required</td>
+</tr>
+<table>
+
+### Examples
+* [web_timers](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/web_timers)
+
+### Bugs
+* Because the timer configuration page includes a large piece of JavaScript code, its size is significantly larger (typically around 4 kB) than what's provided by default by the [[web server capability|DS_CAP_WEBSERVER]] (2 kB). This is not an issue per se unless you are short of memory for sketch-specific reasons. The alternative would be to serve JavaScript portion from flash disk, but this would complicate controller programming and introduce dependency on file system.
+
+### See Also
+* [[DS_CAP_TIMERS]]
+* [[DS_CAP_TIMERS_ABS]]
+* [[DS_CAP_TIMERS_SOLAR]]
+* [[DS_CAP_TIMERS_COUNT_ABS]]
