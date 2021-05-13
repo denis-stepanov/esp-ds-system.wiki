@@ -94,6 +94,43 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <a href="../tree/master/examples/uptime_boottime">uptime_boottime</a></td>
 </tr>
 <tr>
+<td>[[DS_CAP_TIMERS|DS_CAP_TIMERS]]</td>
+<td>Generic Timer</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>[[DS_CAP_TIMERS_ABS|DS_CAP_TIMERS_ABS]]</td>
+<td>Absolute Timer</td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
+<td><a href="../tree/master/examples/timers_abs">timers_abs</a></td>
+</tr>
+<tr>
+<td>[[DS_CAP_TIMERS_COUNT_ABS|DS_CAP_TIMERS_COUNT_ABS]]</td>
+<td>Countdown Absolute Timer</td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
+<td><a href="../tree/master/examples/timers_count_abs">timers_count_abs</a></td>
+</tr>
+<tr>
+<td>[[DS_CAP_TIMERS_COUNT_TICK|DS_CAP_TIMERS_COUNT_TICK]]</td>
+<td>Countdown Ticker Timer</td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
+<td><a href="../tree/master/examples/timers_count_tick">timers_count_tick</a></td>
+</tr>
+<tr>
+<td>[[DS_CAP_TIMERS_SOLAR|DS_CAP_TIMERS_SOLAR]]</td>
+<td>Solar Event Timer</td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4<br/>
+<a href="https://github.com/dmkishi/Dusk2Dawn">Dusk2Dawn</a> 2e12244 from master (v1.0.1 will NOT work)</td>
+<td><a href="../tree/master/examples/timers_solar">timers_solar</a></td>
+</tr>
+<tr>
+<td>[[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]]</td>
+<td>Timers Configurable from Web</td>
+<td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
+<td><a href="../tree/master/examples/web_timers">web_timers</a></td>
+</tr>
+<tr>
 <td>[[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]]</td>
 <td>Web Server</td>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
