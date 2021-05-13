@@ -21,6 +21,7 @@ The field `callback` defines a handler function to be called when the timer fire
 
 ### Requires
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
+* [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — Ticker implementation
 
 ### Cooperates With
 None.
