@@ -20,6 +20,14 @@ Since this capability is considered as implementation of syslog, you do not need
     In many cases, serial TX and on-board LED will use different pins. It is also possible to reallocate serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). The library has no means to detect if there would be actually a conflict in your case or not. If you are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_LOG_HW   // Enable syslog on hardware serial line
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
+
     #include "MySystem.h"
 
     using namespace ds;
@@ -55,6 +63,9 @@ Nearly all other examples use syslog on hardware serial to print some output, so
 ### Bugs
 * For historical reason, assignment of `Serial` log sink is currently done in the generic log section rather under hardware serial option ([issue #4](../issues/4)). This problem has no user-visible effect and will be fixed in future version of the library. For the same reason, if DS_CAP_SYS_LOG is defined without DS_CAP_SYS_LOG_HW, the log would be still sent to `Serial`, but without proper initialization; i.e., nothing will be printed.
 * In the latest Arduino IDE (1.8.13), serial communication via this capability seems to be out of sync for first few seconds after programming a sketch ([issue #5](../issues/5)). If controller is reset via reset button, communication works OK.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]
