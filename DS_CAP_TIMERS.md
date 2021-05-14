@@ -142,6 +142,9 @@ None. See the corresponding timer implementations.
 ### Bugs
 None.
 
+### Availability
+Version 1.1 or later.
+
 ### See Also
 * [[DS_CAP_TIMERS_ABS]]
 * [[DS_CAP_TIMERS_SOLAR]]
