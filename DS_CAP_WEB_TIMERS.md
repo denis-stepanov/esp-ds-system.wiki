@@ -53,32 +53,49 @@ $ ./js2cpp.py timers.html
 None.
 
 ### Usage
-```
-#include "MySystem.h"
+`MySystem.h`:
 
-using namespace ds;
+    #define DS_CAP_SYS_TIME          // Enable system time (needed for absolute timers)
+    #define DS_CAP_SYS_NETWORK       // Enable network (needed for web server)
+    #define DS_CAP_TIMERS_ABS        // Enable timers from absolute time
+    #define DS_CAP_TIMERS_SOLAR      // Enable timers from solar events
+    #define DS_CAP_TIMERS_COUNT_ABS  // Enable countdown timers via absolute time
+    #define DS_CAP_WEBSERVER         // Enable web server
+    #define DS_CAP_WEB_TIMERS        // Enable timer configuration via web
+    #define DS_CAP_SYS_FS            // Enable file system (where timer configuration is stored)
 
-// Timer handler
-void myTimerHandler(const TimerAbsolute* timer) {
-  if (timer->getAction() == "lamp on") {
+    #define DS_TIMEZONE TZ_Europe_Paris       // My timezone
+    #define DS_LATITUDE 48.85863              // My latitude (needed for solar timers)
+    #define DS_LONGITUDE 2.29443              // My longitude (needed for solar timers)
 
-    // Turn the lamp on here
-    // ...
-  } // else ...
-}
-void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+    #include "System.h"         // System global definitions
 
-void setup() {
-  System::begin();
+`sketch.ino`:
 
-  // Register some timer actions (used for action drop-down selector on the web)
-  System::timer_actions.push_front("lamp on");
-}
+    #include "MySystem.h"
 
-void loop() {
-  System::update();
-}
-```
+    using namespace ds;
+
+    // Timer handler
+    void myTimerHandler(const TimerAbsolute* timer) {
+      if (timer->getAction() == "lamp on") {
+
+        // Turn the lamp on here
+        // ...
+      } // else ...
+    }
+    void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+
+    void setup() {
+      System::begin();
+
+      // Register some timer actions (used for action drop-down selector on the web)
+      System::timer_actions.push_front("lamp on");
+    }
+
+    void loop() {
+      System::update();
+    }
 
 ### Mandatory Calls
 <table>
@@ -99,6 +116,9 @@ void loop() {
 * Because the timer configuration page includes a large piece of a JavaScript code, its size is significantly larger (typically around 4 kiB) than what's provided by default by the [[web server capability|DS_CAP_WEBSERVER#Description]] (2 kiB). This is not an issue per se unless you are short on memory for sketch-specific reasons. The alternative would be to serve the JavaScript portion from flash drive, but this would complicate controller programming and introduce hard dependency on file system;
 * The configuration page resets all timers on "save", even if their configuration has not changed. This means that ongoing timer actions could experience jumps when configuration is updated;
 * It is possible to use Unicode icons in actions, but due to mixed JavaScript / C++ environment one needs to be careful when passing them around. In actions they should passed as escaped UTF-16 to reach JavaScript layer correctly, whereas in the handler they should be compared as UTF-8 strings. See [[Examples|DS_CAP_WEB_TIMERS#Examples]] for details.
+
+### Availability
+Version 1.1 or later.
 
 ### See Also
 * [[DS_CAP_TIMERS]]
