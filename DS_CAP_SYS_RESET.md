@@ -27,6 +27,13 @@ None.
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_RESET    // Enable software reset interface
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -56,6 +63,9 @@ None.
 
 ### Bugs
 * Returning reset reason as a string, as well as allowing triggering a reset would be obvious additions (issue [#7](../issues/7)).
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
