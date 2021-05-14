@@ -19,6 +19,13 @@ Example of uptime string: `9 days 02:29:43`. Example of boot string: `2020/10/11
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_UPTIME   // Enable system uptime counter
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -51,6 +58,9 @@ None.
 ### Bugs
 * As per the Uptime-Library implementation, uptime calculation `getUptimeStr()` has to be called at least once every 49 days in order to compute uptime correctly. Since uptime is shown on "System Information" web page, it is probably good enough. If unsure, call it yourself from time to time from your sketch. This might be changed in future versions of the library (issue [#9](../issues/9));
 * Returned boot time seems to slightly drift with time. The reason for this has yet to be understood, but it looks like regular time correction is not being properly accounted for (issue [#10](../issues/10)).
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
