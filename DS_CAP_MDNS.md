@@ -16,6 +16,14 @@ This capability has no user interface; you just need to enable it in `MySystem.h
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_NETWORK  // Enable network
+    #define DS_CAP_MDNS         // Enable mDNS
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -48,6 +56,9 @@ None.
 
 ### Bugs
 None.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
