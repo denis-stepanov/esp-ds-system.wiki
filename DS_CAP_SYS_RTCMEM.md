@@ -23,7 +23,7 @@ None.
 ### Usage
 `MySystem.h`:
 
-    #define DS_CAP_SYS_RTCMEM   // enable RTC memory
+    #define DS_CAP_SYS_RTCMEM   // Enable RTC memory
 
     #include "System.h"         // System global definitions
 
