@@ -21,6 +21,13 @@ None.
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_RTCMEM   // enable RTC memory
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -63,6 +70,9 @@ None.
 
 ### Bugs
 * This API is not very convenient to store strings. This may be added in future (issue [#8](../issues/8))
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
