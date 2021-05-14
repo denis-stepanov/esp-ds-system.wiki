@@ -104,30 +104,37 @@ Note that the library does not enforce ID uniqueness; if you rely on IDs, make s
 None.
 
 ### Usage
-```
-#include "MySystem.h"
+`MySystem.h`:
 
-using namespace ds;
+    #define DS_CAP_SYS_TIME     // Enable system time
+    #define DS_CAP_TIMERS_ABS   // Enable timers from absolute time
 
-// Timer handler
-void myTimerHandler(const TimerAbsolute* timer) {
-  if (timer->getAction() == "lamp on") {
+    #define DS_TIMEZONE TZ_Europe_Paris  // My timezone
 
-    // Turn the lamp on here ...
-  }
-}
-void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+`sketch.ino`:
 
-void setup() {
+    #include "MySystem.h"
+
+    using namespace ds;
+
+    // Timer handler
+    void myTimerHandler(const TimerAbsolute* timer) {
+        if (timer->getAction() == "lamp on") {
+
+        // Turn the lamp on here ...
+        }
+    }
+    void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+
+    void setup() {
   
-  // Turn on the lamp at 18:15 every day
-  System::timers.push_front(new TimerAbsolute("lamp on", 18, 15));
-}
+       // Turn on the lamp at 18:15 every day
+       System::timers.push_front(new TimerAbsolute("lamp on", 18, 15));
+    }
 
-void loop() {
-  System::update();
-}
-```
+    void loop() {
+        System::update();
+    }
 
 ### Mandatory Calls
 <table>
@@ -146,6 +153,9 @@ void loop() {
 
 ### Bugs
 * The implementation does not take into account system time corrections. For example, if you have a timer scheduled to run in one second from now, and NTP kicks in and advances the time by two seconds, the timer will be silently skipped. Similar problem may happen with daylight saving changes — a timer scheduled between 2 AM and 3 AM may fire twice, or not fire at all. It is thus recommended not to assign daily timers to this time interval.
+
+### Availability
+Version 1.1 or later.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
