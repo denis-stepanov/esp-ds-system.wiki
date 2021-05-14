@@ -75,6 +75,13 @@ The capability implements the following methods:
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_NETWORK  // Enable network
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -110,6 +117,9 @@ None.
 ### Bugs
 * Network reconnection (e.g., if access point goes down) is not specifically monitored and will not be signalled with LED ([issue #6](../issues/6));
 * In ESP8266 several time servers could be configured, but `getTimeServer()` will return only the first one used.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
