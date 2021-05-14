@@ -35,6 +35,14 @@ The actual LED functionality is implemented with [JLed](https://github.com/jande
     In many cases, serial TX and on-board LED will use different pins. It is also possible to reallocate serial TX pin at runtime (the on-board LED is soldered to the pin and cannot be altered). The library has no means to detect if there would be actually a conflict in your case or not. If you are sure that there is no conflict, define `DS_LED_VS_SERIAL_CHECKED_OK` in `MySystem.h` in order to suppress the compilation warning.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_LED      // Enable builtin LED
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
+
     #include "MySystem.h"
 
     using namespace ds;
@@ -68,6 +76,9 @@ Certain LED states, such as fully "on" or fully "off", do not warrant use of `Sy
 
 ### Bugs
 None.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
