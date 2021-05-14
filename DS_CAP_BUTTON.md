@@ -44,6 +44,13 @@ What the button will do is determined by the `onButtonPress` function. The funct
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_BUTTON       // Enable button
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -52,8 +59,9 @@ None.
 
     // Button event handler
     void myButtonEvent(AceButton* /* button */, uint8_t event_type, uint8_t /* button_state */) {
-        if (event_type == AceButton::kEventPressed)
-            System::log->println("Button pressed");
+        if (event_type == AceButton::kEventPressed) {
+            // ... React on button press
+        }
     }
     void (*System::onButtonPress)(AceButton*, uint8_t, uint8_t) = myButtonEvent;
 
@@ -85,6 +93,9 @@ Note that AceButton library puts pretty strict limits on how often `System::upda
 
 ### Bugs
 None.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
