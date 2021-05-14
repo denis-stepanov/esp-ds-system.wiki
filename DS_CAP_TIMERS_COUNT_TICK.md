@@ -30,35 +30,42 @@ None.
 None.
 
 ### Usage
-```
-#include "MySystem.h"
+`MySystem.h`:
 
-using namespace ds;
+    #define DS_CAP_TIMERS_COUNT_TICK // Enable countdown timers via ticker
 
-// Timer handler
-void handle_lamp_toggle() {
-  static auto lamp_on = false;
-  if (lamp_on) {
+    #include "System.h"         // System global definitions
 
-    // Turn the lamp off here
-    // ...
-  } else {
+`sketch.ino`:
+
+    #include "MySystem.h"
+
+    using namespace ds;
+
+    // Timer handler
+    void handle_lamp_toggle() {
+      static auto lamp_on = false;
+      if (lamp_on) {
+
+        // Turn the lamp off here
+        // ...
+      } else {
     
-    // Turn the lamp on here
-    // ...
-  }
-  lamp_on = !lamp_on;
-}
+        // Turn the lamp on here
+        // ...
+      }
+      lamp_on = !lamp_on;
+    }
 
-// Countdown timer to flip a lamp with 5 seconds period
-TimerCountdownTick timer_lamp_toggle("lamp toggle", 5, handle_lamp_toggle);
+    // Countdown timer to flip a lamp with 5 seconds period
+    TimerCountdownTick timer_lamp_toggle("lamp toggle", 5, handle_lamp_toggle);
 
-void setup() { 
-}
+    void setup() { 
+    }
 
-void loop() {
-}
-```
+    void loop() {
+    }
+
 
 ### Mandatory Calls
 <table>
@@ -78,6 +85,9 @@ void loop() {
 ### Bugs
 * Ticker documentation warns against doing lengthy or blocking operations in the handler;
 * In principle, timer firing should be logged in syslog. However, doing so would require wrapping a user-provided timer handler into a `ds::System`-provided one.
+
+### Availability
+Version 1.1 or later.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
