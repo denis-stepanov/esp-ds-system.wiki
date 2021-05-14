@@ -55,6 +55,14 @@ Refer to the list of available zones in the file [TZ.h](https://github.com/esp82
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_TIME     // Enable system time
+    #define DS_CAP_SYS_LOG_HW   // Enable syslog on hardware serial line
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -111,6 +119,9 @@ None.
 
 ### Bugs
 None.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
