@@ -42,30 +42,39 @@ Since a countdown absolute timer is an absolute timer, its registration and proc
 None.
 
 ### Usage
-```
-#include "MySystem.h"
+`MySystem.h`:
 
-using namespace ds;
+    #define DS_CAP_SYS_TIME          // Enable system time
+    #define DS_CAP_TIMERS_COUNT_ABS  // Enable countdown timers via absolute time
 
-// Timer handler
-void myTimerHandler(const TimerAbsolute* timer) {
-  if (timer->getAction() == "lamp on") {
+    #define DS_TIMEZONE TZ_Europe_Paris  // My timezone
 
-    // Turn the lamp on here ...
-  }
-}
-void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+    #include "System.h"         // System global definitions
 
-void setup() {
+`sketch.ino`:
 
-  // Set up countdown timer with 10 seconds period and 5 seconds offset
-  System::timers.push_front(new TimerCountdownAbs("lamp on", 10, 5));  
-}
+    #include "MySystem.h"
 
-void loop() {
-  System::update();
-}
-```
+    using namespace ds;
+
+    // Timer handler
+    void myTimerHandler(const TimerAbsolute* timer) {
+        if (timer->getAction() == "lamp on") {
+
+        // Turn the lamp on here ...
+        }
+    }
+    void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+
+    void setup() {
+
+      // Set up countdown timer with 10 seconds period and 5 seconds offset
+      System::timers.push_front(new TimerCountdownAbs("lamp on", 10, 5));  
+    }
+
+    void loop() {
+      System::update();
+    }
 
 ### Mandatory Calls
 <table>
@@ -84,6 +93,9 @@ void loop() {
 
 ### Bugs
 * Because this timer relies on absolute time, it may experience gaps or jumps if system clock is skewed. In particular, changes from / to summer / winter time could have some impact. If you need guaranteed period of execution, use [[countdown ticker timer|DS_CAP_TIMERS_COUNT_TICK]].
+
+### Availability
+Version 1.1 or later.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
