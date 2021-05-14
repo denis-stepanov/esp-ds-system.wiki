@@ -47,6 +47,20 @@ One important feature of this capability is a built-in log browser (requires [[w
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_APP_LOG      // Enable application log
+    #define DS_CAP_SYS_FS       // Enable file system (where log is stored)
+    #define DS_CAP_SYS_NETWORK  // Enable network (needed for web server and time sync)
+    #define DS_CAP_SYS_TIME     // Enable system time (to have timestamps in the log)
+    #define DS_CAP_WEBSERVER    // Enable web server (to have a log browser)
+
+    #define DS_TIMEZONE TZ_Europe_Paris  // Timezone
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
+
     #include "MySystem.h"
 
     using namespace ds;
@@ -80,6 +94,9 @@ None.
 ### Bugs
 * Maximum log file size is not strictly enforced, and may overshoot by a few bytes;
 * Direct operations with the log file object may confuse the logger.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]
