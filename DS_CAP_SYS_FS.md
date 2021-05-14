@@ -28,6 +28,15 @@ The library provides just a wrapper around the file system object, `System::fs`.
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_FS       // Enable file system
+
+    #include "System.h"         // System global definitions
+
+
+`sketch.ino`:
+
     #include "MySystem.h"
 
     using namespace ds;
@@ -63,6 +72,9 @@ None.
 ### Bugs
 * Choice between LittleFS and SPIFFS should have been made user-configurable;
 * If web server is enabled, compilation will emit a warning about SPIFFS deprecation, even if LittleFS is used (issue [#3](../issues/3)). This is because "System Information" page tries to probe file system type at runtime. This logic could have been improved by compile-time probing.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
