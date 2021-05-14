@@ -86,6 +86,14 @@ Many capabilities, when enabled, contribute status lines to the "System Informat
 None.
 
 ### Usage
+`MySystem.h`:
+
+    #define DS_CAP_SYS_NETWORK  // Enable network
+    #define DS_CAP_WEBSERVER    // Enable web server
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
 
     #include "MySystem.h"
 
@@ -137,6 +145,9 @@ To avoid cluttering the main sketch with bulky web pages code, it is often conve
 * Page headers and footers support only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default appearance, edit `System.cpp` directly;
 * Unconditionally claiming 2 kB of RAM for a web page buffer might not be appropriate for some applications. This might be made configurable in future (issue [#12](../issues/12)). For now, one can change the limit directly in `System.cpp`;
 * The function registering web pages by assignment to `System::registerWebPages` cannot itself be named `void registerWebPages()`. This will compile and run, but not work for an obscure reason. Any other name is fine.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
