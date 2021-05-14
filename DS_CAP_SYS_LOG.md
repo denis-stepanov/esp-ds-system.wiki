@@ -40,20 +40,7 @@ Nearly all capabilities use syslog to report their startup sequences or serious 
 None.
 
 ### Usage
-    #include "MySystem.h"
-
-    using namespace ds;
-
-    void setup() {
-        System::begin();
-
-        System::log->println("Simlpe log message");
-        System::log->printf("Complex %s message including number: %d\n", "log", 12345);
-        System::log->printf(TIMED("Log message with millis() timestamp\n"));   // Requires printf()
-    }
-
-    void loop() {
-    }
+None. See the corresponding syslog implementations.
 
 ### Mandatory Calls
 <table>
@@ -70,11 +57,14 @@ None.
 Note that while this capability per se does not require `System::begin()` call, the underlying implementation, like [[hardware serial|DS_CAP_SYS_LOG_HW]], would most likely need it to work correctly. Check its page for details.
 
 ### Examples
-* [log_hw](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/log_hw)
+None.
 
 ### Bugs
 * It would be more consistent and elegant to have `System::log` as `Print &` rather than `Print *`, but I did not manage to initialize it reliably (see [[weak initializations|Design#weak-initializations]]);
 * For historical reason, assignment of `Serial` log sink is currently done in the generic log section rather under hardware serial option ([issue #4](../issues/4)). This problem has no user-visible effect and will be fixed in future version of the library. For the same reason, if `DS_CAP_SYS_LOG` is defined without `DS_CAP_SYS_LOG_HW`, the log would be still sent to `Serial`, but without proper initialization; i.e., nothing will be printed.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 * [[DS_CAP_SYS_LOG_HW|DS_CAP_SYS_LOG_HW]]
