@@ -41,6 +41,16 @@ None.
 ### Usage
 (assuming on-board button is present)
 
+`MySystem.h`:
+
+    #define DS_CAP_SYS_NETWORK  // Enable network
+    #define DS_CAP_WIFIMANAGER  // Enable Wi-Fi Manager
+    #define DS_CAP_SYS_LOG_HW   // Enable syslog on hardware serial line
+
+    #include "System.h"         // System global definitions
+
+`sketch.ino`:
+
     #include "MySystem.h"
 
     using namespace ds;
@@ -75,6 +85,9 @@ None.
 
 ### Bugs
 None.
+
+### Availability
+Version 1.0 or later.
 
 ### See Also
 None.
