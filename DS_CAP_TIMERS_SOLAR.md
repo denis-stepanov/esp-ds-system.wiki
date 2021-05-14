@@ -14,7 +14,6 @@ TimerSolar::TimerSolar(const String action = "undefined", const timer_type_t typ
 int8_t TimerSolar::getOffset() const;                  // Return offset in minutes from event
 void TimerSolar::setOffset(const int8_t offset );      // Set offset in minutes from event
 void TimerSolar::adjust();                             // Recalculate alignment to solar times
-
 ```
 
 One can also compare solar timers among themselves and with a `struct tm` value containing absolute time.
@@ -58,30 +57,41 @@ uint16_t System::getSunset();        // Return sunset time (in minutes from midn
 None.
 
 ### Usage
-```
-#include "MySystem.h"
+`MySystem.h`:
 
-using namespace ds;
+    #define DS_CAP_SYS_TIME     // Enable system time
+    #define DS_CAP_TIMERS_SOLAR // Enable timers from solar events
 
-// Timer handler
-void myTimerHandler(const TimerAbsolute* timer) {
-  if (timer->getAction() == "lamp on") {
+    #define DS_TIMEZONE TZ_Europe_Paris       // My timezone
+    #define DS_LATITUDE 48.85863              // My latitude
+    #define DS_LONGITUDE 2.29443              // My longitude
 
-    // Turn the lamp on here ...
-  }
-}
-void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+    #include "System.h"         // System global definitions
 
-void setup() {
+`sketch.ino`:
 
-  // Turn on the lamp every day five minutes before sunset
-  System::timers.push_front(new TimerSolar("lamp on", TIMER_SUNSET, -5));  
-}
+    #include "MySystem.h"
 
-void loop() {
-  System::update();
-}
-```
+    using namespace ds;
+
+    // Timer handler
+    void myTimerHandler(const TimerAbsolute* timer) {
+      if (timer->getAction() == "lamp on") {
+
+        // Turn the lamp on here ...
+      }
+    }
+    void (*System::timerHandler)(const TimerAbsolute*) = myTimerHandler;  // Install the handler
+
+    void setup() {
+
+      // Turn on the lamp every day five minutes before sunset
+      System::timers.push_front(new TimerSolar("lamp on", TIMER_SUNSET, -5));  
+    }
+
+    void loop() {
+      System::update();
+    }
 
 ### Mandatory Calls
 <table>
@@ -100,6 +110,9 @@ void loop() {
 
 ### Bugs
 * Timer calculation might not work properly if solar event is happening shortly past midnight. Since it is something unlikely in real life, no specific fix is currently planned.
+
+### Availability
+Version 1.1 or later.
 
 ### See Also
 * [[DS_CAP_TIMERS|DS_CAP_TIMERS]]
