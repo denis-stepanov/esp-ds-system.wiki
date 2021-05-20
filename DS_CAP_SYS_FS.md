@@ -16,7 +16,7 @@ This capability adds support for a file system. For this to work, you need to en
 </tr>
 </table>
 
-The library provides just a wrapper around the file system object, `System::fs`. The file system used is [LittleFS](https://arduino-esp8266.readthedocs.io/en/latest/filesystem.html). It is possible to change to SPIFFS with manual one-line change in the library. LittleFS was observed to make controller more responsive in general, and is a recommended choice. The file system API is the native one of LittleFS or SPIFFS (they are compatible).
+The library provides just a wrapper around the file system object, `System::fs`. The file system used by default is [LittleFS](https://arduino-esp8266.readthedocs.io/en/latest/filesystem.html). It is possible to change to SPIFFS by defining `DS_FS_TYPE` macro to `SPIFFS` in `MySystem.h`. LittleFS was observed to make controller more responsive in general, and is a recommended choice. The file system API is the native one of LittleFS or SPIFFS (they are compatible).
 
 ### Requires
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — file system implementation
@@ -31,6 +31,7 @@ None.
 `MySystem.h`:
 
     #define DS_CAP_SYS_FS       // Enable file system
+    #define DS_FS_TYPE LittleFS // Optional; set to "SPIFFS" if needed
 
     #include "System.h"         // System global definitions
 
@@ -67,14 +68,14 @@ None.
 <table>
 
 ### Examples
-* [fs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/fs)
+* [fs_littlefs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/fs_littlefs)
+* [fs_spiffs](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/fs_spiffs)
 
 ### Bugs
-* Choice between LittleFS and SPIFFS should have been made user-configurable;
-* If web server is enabled, compilation will emit a warning about SPIFFS deprecation, even if LittleFS is used (issue [#3](../issues/3)). This is because "System Information" page tries to probe file system type at runtime. This logic could have been improved by compile-time probing.
+None.
 
 ### Availability
-Version 1.0 or later.
+Version 1.0 or later. File system selection via `DS_FS_TYPE` macro is available from version 1.1.
 
 ### See Also
 None.
