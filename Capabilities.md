@@ -38,7 +38,8 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <td>[[DS_CAP_SYS_FS|DS_CAP_SYS_FS]]</td>
 <td>File System</td>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
-<td><a href="../tree/master/examples/fs">fs</a></td>
+<td><a href="../tree/master/examples/fs_littlefs">fs_littlefs</a><br/>
+<a href="../tree/master/examples/fs_spiffs">fs_spiffs</a><br/></td>
 </tr>
 <tr>
 <td>[[DS_CAP_SYS_LED|DS_CAP_SYS_LED]]</td>
