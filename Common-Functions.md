@@ -25,3 +25,5 @@ If a capability allows disabling at run-time (such as [application log](DS_CAP_A
 ### uint32_t System::getVersion()
 
 This function returns library version as an integer number. The version is positionally encoded as "x.xx.xx" (major.minor.maintenance). E.g., `20001` means version `2.0.1`. This could be used to make conditional sketch behavior depending on library version.
+
+To check library version at compilation time, use `DS_SYSTEM_VERSION` macro with the same meaning. The macro was introduced from version 1.1.0 of the library; if you need to detect version 1.0.0, test for macro absence (`#ifndef`).
