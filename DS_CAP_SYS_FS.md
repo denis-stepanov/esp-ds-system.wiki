@@ -16,7 +16,7 @@ This capability adds support for a file system. For this to work, you need to en
 </tr>
 </table>
 
-The library provides just a wrapper around the file system object, `System::fs`. The file system used by default is [LittleFS](https://arduino-esp8266.readthedocs.io/en/latest/filesystem.html). It is possible to change to SPIFFS by defining `DS_FS_TYPE` macro to `SPIFFS` in `MySystem.h`. LittleFS was observed to make controller more responsive in general, and is a recommended choice. The file system API is the native one of LittleFS or SPIFFS (they are compatible).
+The library provides just a wrapper around the ESP8266 Arduino Core file system object, `fs::FS`. The file system used by default is [LittleFS](https://arduino-esp8266.readthedocs.io/en/latest/filesystem.html). It is possible to change to SPIFFS by defining `DS_FS_TYPE` macro to `SPIFFS` in `MySystem.h`. LittleFS was observed to make controller more responsive in general, and is a recommended choice. The file system API is the native one of LittleFS or SPIFFS (they are compatible).
 
 ### Requires
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — file system implementation
