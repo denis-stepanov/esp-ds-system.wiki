@@ -136,7 +136,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <td>Web Server</td>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4</td>
 <td><a href="../tree/master/examples/webserver">webserver</a><br/>
-<a href="../tree/master/examples/app_log_web">app_log_web</a></td>
+<a href="../tree/master/examples/app_log_web">app_log_web</a><br/>
 <a href="../tree/master/examples/web_timers">web_timers</a></td>
 </tr>
 <tr>
