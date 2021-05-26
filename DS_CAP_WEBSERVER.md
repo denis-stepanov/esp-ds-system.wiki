@@ -28,7 +28,7 @@ This capability adds support for a web server. The following fields are implemen
 
 Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
 
-To inform web server of pages to serve, a `void registerPages()` function has to be created and hooked up to the `registerWebPages` field:
+To inform web server of the pages to serve, a `void registerPages()` function has to be created and hooked up to the `registerWebPages` field:
 
     void (*System::registerWebPages)() = registerPages;
 
@@ -52,15 +52,15 @@ Similarly to the native API, each web page has to be provided using dedicated fu
 
 See the complete example in the [Usage](#Usage) section below.
 
-`pushHTMLHeader()` will initialize `web_page` buffer with a predefined page header. Among other things, the header will include `viewport` property to make pages look nice on a mobile phone. If a `title` is specified, it will be used as a page title. If [[file system|DS_CAP_SYS_FS]] is enabled, and favicon file is present, it will be referred to. If `redirect` is specified, the page will jump to root page `/` after 5 seconds delay. This is useful when creating small confirmation pages in response to some user actions. Finally, `head_user` is any other header content which needs to be inserted in the page header. The last tag placed in `web_page` buffer by this function is `<body>`, after which user content can be added.
+`pushHTMLHeader()` will initialize `web_page` buffer with a predefined page header. Among other things, the header will include `viewport` property to make pages look nice on a mobile phone. If a `title` is specified, it will be used as a page title. If [[file system|DS_CAP_SYS_FS]] is enabled, and favicon file is present, it will be referred to. If `redirect` is specified, the page will jump to root page `/` after 5 seconds delay. This is useful when creating small confirmation pages in response to some user actions. Finally, `head_user` is any other header content which needs to be inserted in the page header, such as custom styles. The last tag placed in `web_page` buffer by this function is `<body>`, after which user content can be added.
 
-`pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This is useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognizing such cases more easily.
+`pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This could be useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognizing such cases more easily.
 
 `sendWebPage()` sends contents of `web_page` to the client.
 
 Favicon file must be called `favicon.png`, be of a PNG type and provide an icon of 192x192 px. You can load it to the file system root folder using [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin). This operation will erase any other information on the file system.
 
-Web server will automatically serve a "System Information" page on `/about` URL. If you want to inform user about it, you need to add a link on your own pages. The page provides a lot of information about controller configuration; the exact output depends on the capabilities that have been enabled. Lines that are always provided include:
+Web server will automatically serve a "System Information" page on `/about` URL. If you want to inform user about it, you need to add a link onto your own pages. The page provides a lot of information about controller configuration; the exact output depends on the capabilities that have been enabled. Lines that are always provided include:
 
 * CPU and flash memory information;
 * memory heap status;
@@ -69,6 +69,10 @@ Web server will automatically serve a "System Information" page on `/about` URL.
 
 If [[application log|DS_CAP_APP_LOG]] is enabled, a `/log` page containing log browser will be served. See the capability description for more information.
 
+If [[user-configurable timers|DS_CAP_WEB_TIMERS]] are enabled, additional pages `/timers` and `/timers-save` will be served to support this capability. See the capability description for more information.
+
+In absence of a user-configured root page `/`, the library will serve a stub page linking to all other active pages according to the configured capabilities.
+
 ### Requires
 * [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — network capability
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — web server implementation
@@ -76,8 +80,9 @@ If [[application log|DS_CAP_APP_LOG]] is enabled, a `/log` page containing log b
 
 ### Cooperates With
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, additional page `/log` will be activated to browse the log;
-* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, served pages will be logged along with the IP-address of the client;
+* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if user-configured timers are enabled, additional pages `/timers` and `/timers-save` will be served to capture timer configuration;
 * [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — if file system is enabled, a favicon file `/favicon.png` will be automatically probed and served if present;
+* [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, served pages will be logged along with the IP-address of the client;
 * [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — since Wi-Fi manager brings its own web server, the existing web server will shut down for the time that the manager is active, in order to avoid conflict.
 
 Many capabilities, when enabled, contribute status lines to the "System Information" page.
@@ -122,7 +127,7 @@ None.
         System::update();
     }
 
-To avoid cluttering the main sketch with bulky web pages code, it is often convenient to dump them into a separate `web.cpp` file next to the `.ino` file. Arduino IDE will automatically compile and link it to the sketch.
+To avoid cluttering the main sketch with bulky web pages code, it is often convenient to split it into a separate `web.cpp` file next to the `.ino` file. Arduino IDE will automatically compile and link it to the sketch.
 
 ### Mandatory Calls
 <table>
@@ -139,15 +144,15 @@ To avoid cluttering the main sketch with bulky web pages code, it is often conve
 ### Examples
 * [webserver](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/webserver)
 * [app_log_web](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/app_log_web)
+* [web_timers](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/web_timers)
 
 ### Bugs
-* No default root page is provided. This might change in future (issue [#11](../issues/11));
 * Page headers and footers support only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default appearance, edit `System.cpp` directly;
 * Unconditionally claiming 2 kB of RAM for a web page buffer might not be appropriate for some applications. This might be made configurable in future (issue [#12](../issues/12)). For now, one can change the limit directly in `System.cpp`;
 * The function registering web pages by assignment to `System::registerWebPages` cannot itself be named `void registerWebPages()`. This will compile and run, but not work for an obscure reason. Any other name is fine.
 
 ### Availability
-Version 1.0 or later.
+Version 1.0 or later. Default root page is provided from version 1.1.
 
 ### See Also
 None.
