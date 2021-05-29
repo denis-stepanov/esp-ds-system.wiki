@@ -35,7 +35,9 @@ The following methods to work with time are available:
 
 `getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). "Degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each).
 
-Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details). Time zone management is left to the synchronization method. When using both time and network, you need to define time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
+Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details).
+
+When using time, you need to define time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
 
     #define DS_TIMEZONE TZ_Europe_Paris
 
@@ -59,6 +61,8 @@ None.
 
     #define DS_CAP_SYS_TIME     // Enable system time
     #define DS_CAP_SYS_LOG_HW   // Enable syslog on hardware serial line
+
+    #define DS_TIMEZONE TZ_Europe_Paris  // Timezone
 
     #include "System.h"         // System global definitions
 
