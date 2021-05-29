@@ -86,7 +86,6 @@ None.
 * [app_id](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/app_id)
 
 ### Bugs
-* It should be possible to print application identification in application log when the time capability is not active (issue [#2](../issues/2));
 * Default build string `__DATE__ " " __TIME__` will be compiled in `System.o` on first compilation. In absence of modifications to `System.cpp` or its dependencies, the file will not be recompiled. This means, if you only change your `.ino`, the build string will not change. The workaround to this is to set `app_build` from your sketch explicitly, or just restart the Arduino IDE in order to force complete recompilation of the sketch.
 
 ### Availability
