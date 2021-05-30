@@ -26,14 +26,17 @@ The callback `onTimeSync()` will be called on a time synchronization event. Use 
 The following methods to work with time are available:
 
     time_t System::getTimeSyncTime();                // Return last time sync time
+    void System::setTimeSyncTime(const time_t new_time); // Set last time sync time
     time_sync_t System::getTimeSyncStatus();         // Return time sync status
+    void System::setTimeSyncStatus(const time_sync_t new_status); // Set time sync status
     time_t System::getTime();                        // Return current time
+    void System::setTime(const time_t new_time);     // Set current time
     String System::getTimeStr();                     // Return current time string
     String System::getTimeStr(const time_t t);       // Return time string for a given time
 
-`getTime()` will return a current time in Unix `time_t` format (seconds since epoch `1970-01-01T00:00:00Z`). `getTimeStr()` will return the time string, in a format of `YYYY/MM/DD hh:mm:ss`. If time is not synchronized, a string `----/--/-- --:--:--` will be returned. You can pass a time parameter `t` to get a time string for a time different from the current.
+`getTime()` will return a current time in Unix `time_t` format (seconds since epoch `1970-01-01T00:00:00Z`). `getTimeStr()` will return the time string, in a format of `YYYY/MM/DD hh:mm:ss`. If time is not synchronized, a string `----/--/-- --:--:--` will be returned. You can pass a time parameter `t` to get a time string for a time different from the current. `setTime()` will set system time to a new value.
 
-`getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). "Degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each).
+`getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). "Degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each). Functions `setTimeSyncTime()`, `setTimeSyncStatus()` can be used to manipulate these parameters.
 
 Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details).
 
@@ -112,7 +115,7 @@ None.
 </tr>
 <tr>
 <td><code>System::update()</code></td>
-<td>Not required</td>
+<td>Required (since version 1.1)</td>
 </tr>
 <table>
 
@@ -122,7 +125,7 @@ None.
 * [uptime_boottime](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/uptime_boottime)
 
 ### Bugs
-None.
+* It appears that `setTime()` needs additional time to propagate new time, circa 100 ms. It is recommended not to rely on system clock shortly after a time change has been implemented.
 
 ### Availability
 Version 1.0 or later.
