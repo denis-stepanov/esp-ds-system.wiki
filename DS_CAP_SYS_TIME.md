@@ -36,7 +36,7 @@ The following methods to work with time are available:
 
 `getTime()` will return a current time in Unix `time_t` format (seconds since epoch `1970-01-01T00:00:00Z`). `getTimeStr()` will return the time string, in a format of `YYYY/MM/DD hh:mm:ss`. If time is not synchronized, a string `----/--/-- --:--:--` will be returned. You can pass a time parameter `t` to get a time string for a time different from the current. `setTime()` will set system time to a new value.
 
-`getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). "Degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each). Functions `setTimeSyncTime()`, `setTimeSyncStatus()` can be used to manipulate these parameters.
+`getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). In the case of NTP synchronization, a "degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each). Functions `setTimeSyncTime()`, `setTimeSyncStatus()` can be used to manipulate these parameters in other time synchronization scenarios.
 
 Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details).
 
@@ -98,13 +98,13 @@ None.
       const time_t new_time = 1000000000;                 // Some date around 2001
       System::log->print("Time will be set to: ");
       System::log->println(System::getTimeStr(new_time)); // Illustrates getTimeStr() with a parameter
-      struct timeval tv_new_time = {new_time, 0};
-      settimeofday(&tv_new_time, NULL);
+      System::setTime(new_time);
       delay(100);                                         // Allow new time to propagate
       printTime();
     }
 
     void loop() {
+      System::update();
     }
 
 ### Mandatory Calls
@@ -128,7 +128,7 @@ None.
 * It appears that `setTime()` needs additional time to propagate new time, circa 100 ms. It is recommended not to rely on system clock shortly after a time change has been implemented.
 
 ### Availability
-Version 1.0 or later.
+Version 1.0 or later. Functions `setTime()`, `setTimeSyncTime()` and `setTimeSyncStatus()` are available since version 1.1.
 
 ### See Also
 None.
