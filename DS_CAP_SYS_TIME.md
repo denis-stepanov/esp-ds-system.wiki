@@ -10,12 +10,24 @@ This capability adds support for system time. The following fields are implement
 <th>Default Value</th>
 </tr>
 <tr>
+<td><code>time_t System::time</code></td>
+<td>Current time (Unix)</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>struct tm System::tm_time</code></td>
+<td>Current time as structure</td>
+<td>(structure equivalent to 1970-01-01T00:00:00Z)</td>
+</tr>
+<tr>
 <td><code>void (*System::onTimeSync)()</code></td>
 <td>Hook to be called when time gets synchronized</td>
 <td><code>nullptr</code></td>
 </tr>
 </table>
 
+Fields `time` and `time_tm` are kept up to date with system time. `time_tm` takes time zone into account (see below).
+ 
 The callback `onTimeSync()` will be called on a time synchronization event. Use it if you need to react on this somehow:
 
     void myTimeSyncHook() {
@@ -33,12 +45,27 @@ The following methods to work with time are available:
     void System::setTime(const time_t new_time);     // Set current time
     String System::getTimeStr();                     // Return current time string
     String System::getTimeStr(const time_t t);       // Return time string for a given time
+    bool System::newSecond();                        // Return true if new second has arrived
+    bool System::newMinute();                        // Return true if new minute has arrived
+    bool System::newHour();                          // Return true if new hour has arrived
+    bool System::newDay();                           // Return true if new day has arrived
+    bool System::newWeek();                          // Return true if new week has arrived
+    bool System::newMonth();                         // Return true if new month has arrived
+    bool System::newYear();                          // Return true if new year has arrived
 
-`getTime()` will return a current time in Unix `time_t` format (seconds since epoch `1970-01-01T00:00:00Z`). `getTimeStr()` will return the time string, in a format of `YYYY/MM/DD hh:mm:ss`. If time is not synchronized, a string `----/--/-- --:--:--` will be returned. You can pass a time parameter `t` to get a time string for a time different from the current. `setTime()` will set system time to a new value.
+`getTime()` will return a current time in Unix `time_t` format (seconds since epoch `1970-01-01T00:00:00Z`). This call yields the same result as if just reading the `System::time` field. `getTimeStr()` will return the time string, in a format of `YYYY/MM/DD hh:mm:ss`. If time is not synchronized, a string `----/--/-- --:--:--` will be returned. You can pass a time parameter `t` to get a time string for a time different from the current. `setTime()` will set system time to a new value.
 
 `getTimeSyncTime()` will return the time of a last sync, or `0`, if sync has not yet happened. `getTimeSyncStatus()` will return current status of time synchronization, which can be one of three: `TIME_SYNC_NONE` (never synchronized), `TIME_SYNC_OK` (currently synchronized) or `TIME_SYNC_DEGRADED` (synchronization lost). "Degraded" condition is declared if synchronization delay exceeds two regular synchronization periods (once per hour each). Functions `setTimeSyncTime()`, `setTimeSyncStatus()` can be used to manipulate these parameters in other time synchronization scenarios.
 
-Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details).
+Currently, the only method of time synchronization supported out of the box is NTP (see [[network|DS_CAP_SYS_NETWORK]] for more details). You can implement your own synchronization methods by calling `setTime()` whenever needed.
+
+Methods `newSecond()`, `newMinute()`, `newHour()`, `newDay()`, `newWeek()`, `newMonth()` and `newYear()` will return `true` once a corresponding time slice is reached. These functions are convenient to organize simple timers, as follows:
+
+    if (System::newSecond()) {
+        // Do something ...
+    }
+
+The flags returned are transient (only last for one cycle of `loop()` function per event). New week is counted starting from Monday. [[Absolute timers|DS_CAP_TIMERS_ABS]] bound to a given time kick in with `System::update()` call following the `loop()` iteration where `newSecond()` is active. 
 
 When using time, you need to define time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
 
@@ -76,7 +103,7 @@ None.
     using namespace ds;
 
     void printTime() {
-      System::log->printf("Current time (seconds since epoch): %lu\n", System::getTime());
+      System::log->printf("Current time (seconds since epoch): %lu\n", System::time);
       System::log->print("Current time (string): ");
       System::log->println(System::getTimeStr());
       System::log->print("Time sync status: ");
@@ -121,6 +148,7 @@ None.
 
 ### Examples
 * [time](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/time)
+* [time_change](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/time_change)
 * [time_ntp](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/time_ntp)
 * [uptime_boottime](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/uptime_boottime)
 
@@ -128,7 +156,7 @@ None.
 * It appears that `setTime()` needs additional time to propagate new time, circa 100 ms. It is recommended not to rely on system clock shortly after a time change has been implemented.
 
 ### Availability
-Version 1.0 or later. Functions `setTime()`, `setTimeSyncTime()` and `setTimeSyncStatus()` are available since version 1.1.
+Version 1.0 or later. Functions `setTime()`, `setTimeSyncTime()`, `setTimeSyncStatus()`, `newSecond()`, `newMinute()`, `newHour()`, `newDay()`, `newWeek()`, `newMonth()` and `newYear()`, as well as the fields `time`, `tm_time` are available since version 1.1.
 
 ### See Also
 None.
