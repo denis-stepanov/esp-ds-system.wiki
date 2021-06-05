@@ -142,7 +142,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <tr>
 <td>[[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]]</td>
 <td>Wi-Fi Configuration at Runtime</td>
-<td><a href="https://github.com/tzapu/WiFiManager">WiFiManager</a> 0.15.0</td>
+<td><a href="https://github.com/tzapu/WiFiManager">WiFiManager</a> 0.16.0</td>
 <td><a href="../tree/master/examples/wifimanager">wifimanager</a><br/>
 <a href="../tree/master/examples/wifimanager_button">wifimanager_button</a></td>
 </tr>
