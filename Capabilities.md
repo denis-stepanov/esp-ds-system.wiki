@@ -23,7 +23,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <tr>
 <td>[[DS_CAP_BUTTON|DS_CAP_BUTTON]]</td>
 <td>On-board Button</td>
-<td><a href="https://github.com/bxparks/AceButton">AceButton</a> 1.6.1</td>
+<td><a href="https://github.com/bxparks/AceButton">AceButton</a> 1.9.0</td>
 <td><a href="../tree/master/examples/button">button</a><br/>
 <a href="../tree/master/examples/wifimanager_button">wifimanager_button</a>
 </td>
