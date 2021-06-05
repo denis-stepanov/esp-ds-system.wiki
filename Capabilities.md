@@ -122,7 +122,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <td>[[DS_CAP_TIMERS_SOLAR|DS_CAP_TIMERS_SOLAR]]</td>
 <td>Solar Event Timer</td>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Arduino Core</a> 2.7.4<br/>
-<a href="https://github.com/dmkishi/Dusk2Dawn">Dusk2Dawn</a> 2e12244 from master (v1.0.1 will NOT work)</td>
+<a href="https://github.com/dmkishi/Dusk2Dawn">Dusk2Dawn</a> 1.0.2 from a <a href="https://github.com/denis-stepanov/Dusk2Dawn">fork</a> (v1.0.1 from Arduino IDE will NOT work)</td>
 <td><a href="../tree/master/examples/timers_solar">timers_solar</a></td>
 </tr>
 <tr>
