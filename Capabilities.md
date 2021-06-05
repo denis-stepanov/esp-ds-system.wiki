@@ -44,7 +44,7 @@ Indicated dependency option is the last one tested. Other versions may or may no
 <tr>
 <td>[[DS_CAP_SYS_LED|DS_CAP_SYS_LED]]</td>
 <td>On-board LED</td>
-<td><a href="https://github.com/jandelgado/jled">JLed</a> 4.5.2</td>
+<td><a href="https://github.com/jandelgado/jled">JLed</a> 4.7.0</td>
 <td><a href="../tree/master/examples/led">led</a><br/>
 <a href="../tree/master/examples/network">network</a></td>
 </tr>
