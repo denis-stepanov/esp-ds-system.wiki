@@ -3,7 +3,7 @@
 ### Description
 This capability adds support for timers based on solar events — sunrise or sunset. Because timing of these events changes every day, it is not easy to make a timer event for them. This type of timer offers [[standard timer interface|DS_CAP_TIMERS]] for such events.
 
-The timer is implemented as a variant of an [[absolute timer|DS_CAP_TIMERS_ABS]], hence, it requires that a a [[notion of time|DS_CAP_SYS_TIME]] is enabled in controller.
+The timer is implemented as a variant of an [[absolute timer|DS_CAP_TIMERS_ABS]], hence, it requires that a [[notion of time|DS_CAP_SYS_TIME]] is enabled in controller.
 
 The following methods, complementary to the [[generic timer methods|DS_CAP_TIMERS]], are available:
 
