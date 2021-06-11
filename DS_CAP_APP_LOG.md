@@ -34,6 +34,8 @@ Log rotation is done as a part of `System::update()` method. Internal counter is
 
 One important feature of this capability is a built-in log browser (requires [[web server|DS_CAP_WEBSERVER]] to be turned on). The browser shows the latest entries by default and allows navigation to earlier records. Logs are displayed by small pages of a size which more or less conveniently fits smartphone screen (roughly 1 kiB). Rotated part of the log is transparently supported.
 
+![Application Log on Web](https://github.com/denis-stepanov/esp-ds-system/blob/master/doc/images/web-log.jpg)
+
 ### Requires
 * [[DS_CAP_SYS_FS|DS_CAP_SYS_FS]] — file system capability
 
