@@ -67,6 +67,10 @@ Web server will automatically serve a "System Information" page on `/about` URL.
 * ESP8266 Arduino Core components version;
 * version of DS-System library and the list of enabled capabilities.
 
+Example of an information page:
+
+![About](https://github.com/denis-stepanov/esp-ds-system/blob/master/doc/images/web-about.jpg)
+
 If [[application log|DS_CAP_APP_LOG]] is enabled, a `/log` page containing log browser will be served. See the capability description for more information.
 
 If [[user-configurable timers|DS_CAP_WEB_TIMERS]] are enabled, additional pages `/timers` and `/timers-save` will be served to support this capability. See the capability description for more information.
