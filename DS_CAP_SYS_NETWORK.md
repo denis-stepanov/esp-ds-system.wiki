@@ -116,7 +116,8 @@ None.
 
 ### Bugs
 * Network reconnection (e.g., if access point goes down) is not specifically monitored and will not be signalled with LED ([issue #6](../issues/6));
-* In ESP8266 several time servers could be configured, but `getTimeServer()` will return only the first one used.
+* In ESP8266 several time servers could be configured, but `getTimeServer()` will return only the first one used;
+* LED glowing during network connection appears jerky with the latest ESP8266 Arduino Core 3.0.0. It is believed to be a problem external to this library, as things do work with Core 2.7.4. If the issue does not go away with maintenance releases, it will have to be checked in more detail.
 
 ### Availability
 Version 1.0 or later.
