@@ -47,4 +47,5 @@ The library was not specifically designed with the smallest footprint in mind. N
 
 1. Use of C pre-processor (see above) allows to compile in only the code that is needed;
 2. All strings in the library are declared as `PROGMEM` strings (i.e., put in flash memory instead of RAM);
-3. [[Web server|DS_CAP_WEBSERVER]] implementation includes a web page construction cache with preallocated size (2 kiB). This means if your page is below this size, its construction via `+=` will not result in numerous memory reallocations. The downside, though, is that this cache is lost for other tasks in the system.
+3. [[Web server|DS_CAP_WEBSERVER]] implementation includes a web page construction cache with preallocated size (2 kiB). This means if your page is below this size, its construction via `+=` will not result in numerous memory reallocations. The downside, though, is that this cache is lost for other tasks in the system;
+4. Large JavaScript code is compressed; see [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] for an example.
