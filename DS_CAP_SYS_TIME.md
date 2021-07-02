@@ -65,7 +65,7 @@ Methods `newSecond()`, `newMinute()`, `newHour()`, `newDay()`, `newWeek()`, `new
         // Do something ...
     }
 
-The flags returned are transient (only last for one cycle of `loop()` function per event). New week is counted starting from Monday. [[Absolute timers|DS_CAP_TIMERS_ABS]] bound to a given time kick in with `System::update()` call following the `loop()` iteration where `newSecond()` is active. 
+The flags returned are transient (only last for one cycle of `loop()` function per event). This means that in order for these functions to work reliably, they have to be called from sketch's `loop()` function (or from functions called from it) unconditionally. New week is counted starting from Monday. [[Absolute timers|DS_CAP_TIMERS_ABS]] bound to a given time kick in with `System::update()` call following the `loop()` iteration where `newSecond()` is active. 
 
 When using time, you need to define time zone `DS_TIMEZONE` in `MySystem.h`, e.g.:
 
