@@ -1,7 +1,7 @@
 ## DS_CAP_TIMERS — Timer Support
 
 ### Description
-This capability adds support for timers, used to execute certain actions in future. The library focuses on periodic user-visible actions, such as turning a lamp on or off, or sending some temperature readout to cloud. Supported time periods range from one second to one week, which is the most interesting time range for humans. The library is not well suited to support timers ticking much faster or much slower than these rates.
+This capability adds support for timers, used to execute certain actions in future. The library focuses on periodic user-visible actions, such as turning a lamp on or off, or sending some temperature readout to cloud. Supported time periods vary from one second to one week, which is the most interesting time range for humans. The library is not well suited to support timers ticking much faster or much slower than these rates.
 
 Note that simple timing is built into [[time capability|DS_CAP_SYS_TIME]] itself. For example, `newHour()` function would allow calling some code once an hour. See time capability description for more details. The timers described here allow for more advanced timing mechanisms.
 
