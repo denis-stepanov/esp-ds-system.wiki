@@ -95,7 +95,8 @@ None.
 
 ### Bugs
 * Maximum log file size is not strictly enforced, and may overshoot by a few bytes;
-* Direct operations with the log file object may confuse the logger.
+* Direct operations with the log file object may confuse the logger;
+* Multi-line messages are currently not supported (issue [#60](https://github.com/denis-stepanov/esp-ds-system/issues/60)). They would work but will not see timestamps inserted and thus might appear oddly in the web log.
 
 ### Availability
 Version 1.0 or later.
