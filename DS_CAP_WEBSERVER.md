@@ -26,7 +26,7 @@ This capability adds support for a web server. The following fields are implemen
 </tr>
 </table>
 
-Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a preallocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kB page size. Exceeding it will not result in an error, but `web_page` will claim more memory.
+Web server is implemented by [ESP8266WebServer](https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WebServer) Arduino Core class. `web_server` is a web server instance which gives you full access to the native API. To construct web pages (one at a time), a dedicated field `web_page` could be used. `web_page` has a pre-allocated buffer of 2048 bytes, meaning you can use `+=` operator efficiently as long as you stay below 2 kiB page size. Exceeding it will not result in an error, but `web_page` will claim more memory. If you want to change the default pre-allocation, define additionally a `DS_MAX_WEB_PAGE_SIZE` macro. Setting it to `0` will disable pre-allocation altogether.
 
 To inform web server of the pages to serve, a `void registerPages()` function has to be created and hooked up to the `registerWebPages` field:
 
@@ -43,11 +43,11 @@ The following methods are available to assist with web page construction:
     void System::pushHTMLFooter();                   // Add standard footer to the web page
     void System::sendWebPage();                      // Send a web page
 
-Similarly to the native API, each web page has to be provided using dedicated function with `void func()` signature. Within the function, a typical page construction process looks as follows:
+Similarly to the native API, each web page has to be provided using dedicated function with `void func()` signature. Within the function, a typical page construction process would look as follows:
 
-1. create page header with the help of `pushHTMLHeader()` function;
+1. create a page header with the help of `pushHTMLHeader()` function;
 2. add your own content using `web_page += ...` construct;
-3. add page footer with the help of `pushHTMLFooter()` function;
+3. add a page footer with the help of `pushHTMLFooter()` function;
 4. send the resulting web page with the help of `sendWebPage()` function.
 
 See the complete example in the [Usage](#Usage) section below.
@@ -56,7 +56,13 @@ See the complete example in the [Usage](#Usage) section below.
 
 `pushHTMLFooter()` does no more than just closing the `<body>` section. A horizontal rule is inserted at the bottom of the page. This could be useful, as sometimes controller may get overloaded and send only portion of the page; the rule allows recognizing such cases more easily.
 
-`sendWebPage()` sends contents of `web_page` to the client.
+`sendWebPage()` sends contents of `web_page` to the client. If `DS_MAX_WEB_PAGE_SIZE` macro has been set to `0`, this function will also release memory from the `web_page` buffer. This can be also achieved at arbitrary moment of time by direct reset:
+
+```
+System::web_page = String();
+```
+
+Note that assigning empty string `""` to the buffer will not release memory.
 
 Favicon file must be called `favicon.png`, be of a PNG type and provide an icon of 192x192 px. You can load it to the file system root folder using [ESP8266 LittleFS plugin](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin). This operation will erase any other information on the file system.
 
@@ -152,11 +158,14 @@ To avoid cluttering the main sketch with bulky web pages code, it is often conve
 
 ### Bugs
 * Page headers and footers support only limited customization. In particular, external CSS is not supported. If you are not satisfied with the default appearance, edit `System.cpp` directly;
-* Unconditionally claiming 2 kB of RAM for a web page buffer might not be appropriate for some applications. This might be made configurable in future (issue [#12](../issues/12)). For now, one can change the limit directly in `System.cpp`;
 * The function registering web pages by assignment to `System::registerWebPages` cannot itself be named `void registerWebPages()`. This will compile and run, but not work for an obscure reason. Any other name is fine.
 
 ### Availability
-Version 1.0 or later. Default root page is provided from version 1.1.
+Version 1.0 or later.
+
+Default root page is provided from version 1.1.
+
+Macro `DS_MAX_WEB_PAGE_SIZE` is available from version 1.2.
 
 ### See Also
 None.
