@@ -80,7 +80,7 @@ Refer to the list of available zones in the file [TZ.h](https://github.com/esp82
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, log entries will be timestamped. Also, application startup timestamp will be logged on a first time synchronization event (in the case of NTP, this usually happens 1-2 seconds after system boot);
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, time synchronization event will be sent to it;
 * [[DS_CAP_SYS_UPTIME|DS_CAP_SYS_UPTIME]] — if uptime support is enabled, an additional function `getBootTimeStr()` will become available, returning boot time string. Boot time will be equally reported on web server "System Information" page, if enabled;
-* [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled, time will sync automatically from NTP. Also, additional functions will be made available to set or query the NTP server name;
+* [[DS_CAP_SYS_NETWORK|DS_CAP_SYS_NETWORK]] — if network is enabled, time will sync automatically from NTP. Also, additional means will be made available to set or query the NTP server name;
 * [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its "System Information" page will include information about current time, status of time synchronization, as well as information on a time server used.
 
 ### Conflicts With
