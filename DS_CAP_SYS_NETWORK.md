@@ -61,6 +61,22 @@ The capability implements the following methods:
 
 `getTimeServer()`, only available when [[time|DS_CAP_SYS_TIME]] is enabled, will return the name of the time server used. Normally, it coincides with what's configured in `time_server` field, but, theoretically, it can be altered via DHCP (I never observed this in practice).
 
+If you need to change the default time server, it can be done in two ways:
+
+1. Set up a macro `DS_TIME_SERVER` in `MySystem.h`:
+
+```
+#define DS_TIME_SERVER "fr.pool.ntp.org"
+```
+
+2. Override `System::time_server` value in the sketch code:
+
+```
+const char *System::time_server = "fr.pool.ntp.org";
+```
+
+The first method is preferred; the second method may be removed in the future versions of the library (issue [65](https://github.com/denis-stepanov/esp-ds-system/issues/65)). If both methods are used at the same time, the second method will take precedence. Note that the value provided by either method is only used during controller startup (function `System::begin()`), so changing it later at runtime will have no effect. The initialization must be done in global area of a sketch or locally, but before calling `System::begin()`).
+
 ### Requires
 * [ESP8266 Arduino Core](https://github.com/esp8266/Arduino) — networking implementation
 
@@ -68,7 +84,7 @@ The capability implements the following methods:
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, network connection process and result are reflected in syslog. The assigned IP address will be logged;
 * [[DS_CAP_SYS_LED|DS_CAP_SYS_LED]] — if system LED is enabled, it will be used to indicate Wi-Fi connection process;
 * [[DS_CAP_SYS_TIME|DS_CAP_SYS_TIME]] — if time is enabled, it will be automatically synchronized via NTP;
-* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its `System Configuration` page will include information on network name, details and received IP-address. If time is enabled, NTP server name will be equally included;
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, its `System Configuration` page will include information on network name, details and received IP-address. If time is enabled, time server name will be equally included;
 * [[DS_CAP_WIFIMANAGER|DS_CAP_WIFIMANAGER]] — if Wi-Fi manager is enabled, on startup the network will connect using previously stored credentials, and Wi-Fi manager can be used to alter them.
 
 ### Conflicts With
@@ -113,6 +129,7 @@ None.
 ### Examples
 * [network](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/network)
 * [wifimanager](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/wifimanager)
+* [time_ntp](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/time_ntp)
 
 ### Bugs
 * Network reconnection (e.g., if access point goes down) is not specifically monitored and will not be signalled with LED ([issue #6](../issues/6));
@@ -120,7 +137,7 @@ None.
 * LED glowing during network connection appears jerky with the latest ESP8266 Arduino Core 3.0.0. It is believed to be a problem external to this library, as things do work with Core 2.7.4. If the issue does not go away with maintenance releases, it will have to be checked in more detail.
 
 ### Availability
-Version 1.0 or later.
+Version 1.0 or later. The macro `DS_TIME_SERVER` is available from version 1.2.
 
 ### See Also
 None.
