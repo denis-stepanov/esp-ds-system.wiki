@@ -28,7 +28,9 @@ There is only one method available to write to the log, which takes a `String` o
 
     bool System::appLogWriteLn(const String& line, bool copy_to_syslog = false);
 
-This method will prefix the log entry with [[time|DS_CAP_SYS_TIME]] (if enabled), add a newline and write it to the file. Set `copy_to_syslog` to `true` to send the same line to syslog. Direct writes to the log, like `System::app_log.println(...)`, are possible, but discouraged, since log rotation logic will not work correctly (this may change in future). You would also need to take care of timestamping yourself.
+This method will trim the line, prefix the log entry with [[time|DS_CAP_SYS_TIME]] (if enabled), add a final newline and write the resulting line to the log file. Set `copy_to_syslog` to `true` to send the same line to syslog. Direct writes to the log, like `System::app_log.println(...)`, are possible, but discouraged, since the log rotation logic will not work correctly (this may change in future). You would also need to take care of timestamping yourself.
+
+`line` is generally expected to be a single line. If you need to log multiple lines, call the method several times. It is not uncommon, however, to send to the log a message originating from elsewhere (e.g., from a third-party library), which could be potentially multi-line. This is supported transparently: multiple lines with proper prefixes will be logged. Windows newlines (`CR+LF`) will be converted to Unix style (`LF`) before writing.
 
 Log rotation is done as a part of `System::update()` method. Internal counter is used, so the check is very light; no interaction with file system happens unless there is a need to rotate the file. If log rotation fails for some reason, the logging gets disabled.
 
@@ -95,11 +97,10 @@ None.
 
 ### Bugs
 * Maximum log file size is not strictly enforced, and may overshoot by a few bytes;
-* Direct operations with the log file object may confuse the logger;
-* Multi-line messages are currently not supported (issue [#60](https://github.com/denis-stepanov/esp-ds-system/issues/60)). They would work but will not see timestamps inserted and thus might appear oddly in the web log.
+* Direct operations with the log file object may confuse the logger.
 
 ### Availability
-Version 1.0 or later.
+Version 1.0 or later. Multi-line messages are supported from version 1.2.
 
 ### See Also
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]]
