@@ -75,7 +75,12 @@ Certain LED states, such as fully "on" or fully "off", do not warrant use of `Sy
 * [network](https://github.com/denis-stepanov/esp-ds-system/tree/master/examples/network)
 
 ### Bugs
-None.
+This capability is specifically designed to support the blue LED built into ESP8266. If you want to use some other LED connected to the board, it is recommended to activate the capability but create your own JLed object. Theoretically, it should be possible to re-purpose `System:led` to serve a custom LED by observing the following rules:
+
+* undefine and provide your own `LED_BUILTIN` macro in `MySystem.h`;
+* the LED is configured as "active-low" by the library. If your wiring is "active-high", you need to call `System::led.Reset()` after `System::begin()`.
+
+Note that this usage pattern is not officially supported nor tested.
 
 ### Availability
 Version 1.0 or later.
