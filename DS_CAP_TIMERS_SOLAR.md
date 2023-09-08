@@ -110,6 +110,7 @@ None.
 
 ### Bugs
 * Timer calculation might not work properly if solar event is happening shortly past midnight. Since it is something unlikely in real life, no specific fix is currently planned.
+* The library has no means to check consistency between specified time zone and geographical coordinates. If they are in disagreement (e.g., a Paris time zone specified for Greenwich location), the timer will fire at a wrong time.
 
 ### Availability
 Version 1.1 or later.
