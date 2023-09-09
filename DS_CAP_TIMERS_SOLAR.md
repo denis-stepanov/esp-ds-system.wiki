@@ -52,7 +52,8 @@ uint16_t System::getSunset();        // Return sunset time (in minutes from midn
 ### Cooperates With
 * [[DS_CAP_SYS_LOG|DS_CAP_SYS_LOG]] — if syslog is enabled, timer firing event, as well as time recalculation event, will be logged;
 * [[DS_CAP_APP_LOG|DS_CAP_APP_LOG]] — if application log is enabled, timer firing event will be logged;
-* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, solar timers will be offered as an option.
+* [[DS_CAP_WEB_TIMERS|DS_CAP_WEB_TIMERS]] — if timer configuration by user is enabled, solar timers will be offered as an option;
+* [[DS_CAP_WEBSERVER|DS_CAP_WEBSERVER]] — if web server is enabled, calculated sunrise and sunset times, as well as controller coordinates, will be displayed in its `About` page.
 
 ### Conflicts With
 None.
